@@ -1,0 +1,30 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary & backup files
+*.tmp
+*.bak
+*.log
+
+# Environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Web / Rust / Build artifacts (future phases)
+node_modules/
+dist/
+build/
+target/
+coverage/

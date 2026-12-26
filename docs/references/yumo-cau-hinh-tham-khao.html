@@ -1,0 +1,49 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yumo – Cấu hình tham khảo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#F4F3FF;color:#1E1B4B}
+header{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;padding:32px 16px}header>div,main{max-width:900px;margin:auto}main{padding:8px 16px 48px}h1{margin:0;font-size:1.8rem;line-height:1.25}h2{margin-top:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid #DDD6FE}.card h3{margin:0 0 4px;color:#4F46E5;font-size:1rem}
+.chip{display:inline-block;background:#ffffff26;border-radius:99px;padding:2px 12px;margin:8px 6px 0 0;font-size:.9rem}
+.layer{background:#fff;border:2px solid #7C3AED;border-radius:12px;padding:10px;text-align:center}.arrow{text-align:center;color:#7C3AED}
+.app{display:grid;grid-template-columns:120px 1fr;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #DDD6FE;min-height:330px}
+.side{background:#1E1B4B;padding:10px;display:flex;flex-direction:column;gap:6px}.side button{background:none;border:0;color:#C4B5FD;text-align:left;padding:8px;border-radius:8px;font:inherit;font-size:.85rem;cursor:pointer}.side button.on{background:#4F46E5;color:#fff}
+.pane{padding:14px;display:none}.pane.on{display:block}.msg{max-width:88%;padding:8px 12px;border-radius:14px;margin:8px 0;background:#EDE9FE;font-size:.92rem}.me{margin-left:auto;background:#4F46E5;color:#fff}
+.fake{border:1px dashed #7C3AED;border-radius:10px;padding:10px;margin:8px 0;font-size:.92rem}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #DDD6FE;padding:8px 10px;text-align:left;vertical-align:top}th{background:#4F46E5;color:#fff}
+.warn{border-left:4px solid #D97706}
+</style></head><body>
+<header><div><h1>Yumo · Cấu hình tham khảo</h1><p>Mục tiêu: hoàn thành Level 4, hướng tới chất lượng thương mại. Công nghệ và phạm vi có thể điều chỉnh sau khi kiểm chứng.</p><span class="chip">2 thành viên</span><span class="chip">0 đồng</span><span class="chip">Không nhập thẻ</span></div></header>
+<main>
+<h2>Công nghệ đề xuất</h2><div class="grid">
+<div class="card"><h3>Web</h3>React, TypeScript, Vite, PWA</div><div class="card"><h3>Desktop</h3>Tauri + Rust, bản cài riêng</div>
+<div class="card"><h3>Backend</h3>ExpressJS, TypeScript, Socket.IO</div><div class="card"><h3>Database</h3>MongoDB, Redis, SQLite</div>
+<div class="card"><h3>Infrastructure</h3>Docker Compose, Nginx, BullMQ</div><div class="card"><h3>Bảo mật</h3>JWT, Passkey, TOTP, Secret Chat E2EE</div>
+<div class="card"><h3>UI</h3>Design System riêng, tông Indigo Violet</div></div>
+<h2>Gợi ý bổ sung</h2><div class="scroll"><table><tr><th>Hạng mục</th><th>Phương án tham khảo</th></tr><tr><td>Lưu tệp</td><td>Ổ đĩa cục bộ hoặc MinIO</td></tr><tr><td>Đồng bộ</td><td>Outbox, message ID, xử lý xung đột</td></tr><tr><td>Email</td><td>SMTP miễn phí cho xác thực, quên mật khẩu</td></tr><tr><td>Thông báo đẩy</td><td>Web Push (VAPID)</td></tr><tr><td>Tìm kiếm</td><td>MongoDB text index, SQLite FTS5</td></tr><tr><td>Gọi nhóm</td><td>WebRTC, coturn, LiveKit hoặc mediasoup</td></tr><tr><td>Kiểm thử</td><td>Vitest, Playwright, cargo test</td></tr><tr><td>Vận hành</td><td>GitLab CI (runner tự chạy), log, backup MongoDB</td></tr></table></div>
+<h2>Kiến trúc dự kiến</h2>
+<div class="layer"><b>Web PWA</b> (SQLite WASM/OPFS) · <b>Desktop Tauri</b> (SQLite trên đĩa)</div><div class="arrow">↕ HTTPS và Socket.IO</div>
+<div class="layer">Nginx → Express API + Socket.IO</div><div class="arrow">↕</div>
+<div class="layer">MongoDB (dữ liệu chính) · Redis (cache, presence) · BullMQ (tác vụ nền)</div>
+<div class="arrow">Ngoài server: Google Drive (backup) · WebRTC P2P giữa các thiết bị</div>
+<h2>Ba tính năng chủ lực</h2><div class="grid">
+<div class="card"><h3>1. Local-first</h3>Ghi vào máy trước → hiển thị ngay → đồng bộ khi có mạng.</div>
+<div class="card"><h3>2. Drive Backup</h3>Đóng gói → mã hóa → tải lên Drive → khôi phục trên máy mới.</div>
+<div class="card"><h3>3. Device Drop</h3>Ghép thiết bị → bắt tay qua server → truyền file trực tiếp P2P.</div></div>
+<h2>Giao diện minh họa</h2><p>Bấm các mục để xem. Đây là mockup, dữ liệu giả.</p>
+<div class="app"><nav class="side"><button class="on">Chat</button><button>Device Drop</button><button>AI Local</button><button>Plugin</button><button>Automation</button><button>Mini Apps</button></nav><div>
+<section class="pane on"><b>Nhóm đồ án</b><div class="msg">Bản thiết kế API xong chưa?</div><div class="msg me">Xong rồi, mình vừa đẩy lên.</div><div class="msg">Đang offline vẫn đọc được lịch sử.</div><div class="msg me">Ừ, tin chờ gửi sẽ tự đồng bộ. ⏳</div></section>
+<section class="pane"><b>Thiết bị đã ghép</b><div class="fake">💻 Laptop của A · cùng mạng</div><div class="fake">📱 Điện thoại của B · cùng mạng</div><div class="fake">bao-cao.pdf<br><progress value="65" max="100"></progress> 65%</div></section>
+<section class="pane"><b>AI Local</b> <small>Experimental</small><div class="msg me">Tóm tắt cuộc trò chuyện hôm nay</div><div class="msg">Nhóm đã xong thiết kế API, việc tiếp theo là kiểm thử.</div><div class="fake">Xử lý ngay trên máy, không gửi nội dung ra ngoài.</div></section>
+<section class="pane"><b>Plugin</b> <small>Experimental</small><div class="fake"><label><input type="checkbox" checked> Bình chọn nhanh</label></div><div class="fake"><label><input type="checkbox"> Dịch tin nhắn</label></div><div class="fake">Mỗi plugin chỉ được cấp quyền đã khai báo.</div></section>
+<section class="pane"><b>Automation</b> <small>Experimental</small><div class="fake">KHI nhận tệp PDF</div><div class="arrow">↓</div><div class="fake">THÌ lưu vào thư mục Tài liệu</div></section>
+<section class="pane"><b>Mini Apps</b> <small>Experimental</small><div class="fake">✅ Việc cần làm<br><label><input type="checkbox"> Viết test</label><br><label><input type="checkbox"> Review MR</label></div><div class="fake">📊 Đi ăn ở đâu? Phở 2 · Cơm 1</div></section>
+</div></div>
+<h2>Phân chia phiên bản</h2><p>Ưu tiên Core và Extended. Advanced và Experimental làm khi còn thời gian.</p><div class="scroll"><table><tr><th>Phiên bản</th><th>Phạm vi</th></tr><tr><td>Core</td><td>Toàn bộ yêu cầu Level 1–4</td></tr><tr><td>Extended</td><td>Ba tính năng chủ lực</td></tr><tr><td>Advanced</td><td>Desktop, E2EE, Community, gọi nhóm</td></tr><tr><td>Experimental</td><td>AI Local, Plugin, Automation, Mini Apps</td></tr></table></div>
+<h2>Điểm cần kiểm chứng sớm</h2><div class="grid">
+<div class="card warn"><h3>Lưu trên ổ cứng</h3>Bản web chỉ lưu trong vùng trình duyệt quản lý (OPFS), có thể bị xóa. Lưu file trực tiếp, ổn định cần bản Tauri.</div>
+<div class="card warn"><h3>LAN và P2P</h3>Trình duyệt không tự dò được thiết bị trong LAN. Web cần server ghép nối; chat LAN không Internet cần Tauri hoặc server trong LAN.</div>
+<div class="card warn"><h3>Triển khai 0 đồng</h3>Phương án an toàn là tự chạy trên máy nhóm. Passkey cần HTTPS và tên miền cố định (hoặc localhost khi phát triển).</div>
+<div class="card warn"><h3>E2EE và tìm kiếm</h3>Server không đọc được Secret Chat, nên tìm kiếm và AI cho phần này phải chạy trên máy người dùng.</div></div>
+</main>
+<script>const b=[...document.querySelectorAll('.side button')],p=document.querySelectorAll('.pane');b.forEach((x,i)=>x.onclick=()=>b.forEach((y,j)=>{y.classList.toggle('on',i==j);p[j].classList.toggle('on',i==j)}))</script>
+</body></html>

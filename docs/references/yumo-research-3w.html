@@ -1,0 +1,889 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yumo – Research 3 tuần</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,sans-serif;background:#FFF6E3;color:#111}header{background:#FFAE0C;padding:28px 16px}header>*,main{max-width:860px;margin:auto}header h1{line-height:1.25;font-size:1.7rem}main{padding:16px 16px 48px}
+h2{margin-top:40px;border-bottom:3px solid #FFAE0C}h3{margin-top:28px}a{color:#111}nav{background:#fff;border-radius:12px;padding:12px 16px}summary{font-weight:700;cursor:pointer}nav ul{padding-left:18px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;font-size:.93rem}th,td{border:1px solid #e8dcc0;padding:7px 10px;text-align:left;vertical-align:top}th{background:#111;color:#fff}
+pre{background:#111;color:#fff;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px}code{background:#fff;border-radius:4px;padding:0 4px;overflow-wrap:anywhere}pre code{background:none;overflow-wrap:normal}blockquote{margin:12px 0;padding:4px 16px;border-left:4px solid #FFAE0C;background:#fff}li.c{list-style:none;margin-left:-1.2em}
+.flow{text-align:center}.flow span{display:block;background:#fff;border:2px solid #FFAE0C;border-radius:10px;padding:8px}.flow i{display:block;font-style:normal}hr{display:none}
+@media print{body{background:#fff}nav{display:none}header,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}pre{white-space:pre-wrap;background:#fff;color:#111}}</style></head><body><header><h1 id="s-5816407839842189350">YUMO: Kế hoạch giai đoạn Research (3 tuần)</h1></header><main><nav><details><summary>Mục lục</summary><ul><li><a href="#s-1436953585591397310">I. Tổng quan</a><ul><li><a href="#s-2436732665326897788">Nguyên tắc chung</a></li></ul></li><li><a href="#s-2932944836475556930">II. Lộ trình tổng thể</a></li><li><a href="#s-2736152950186417838">III. Phân công</a><ul><li><a href="#s-3560587755915442461">Thành viên A: Product, Analysis &amp; Frontend</a></li><li><a href="#s-8468070312347120786">Thành viên B: System, Backend &amp; Infrastructure</a></li><li><a href="#s-1630922178315803816">Công việc chung</a></li><li><a href="#s-4650054010248601646">Ma trận trách nhiệm</a></li></ul></li><li><a href="#s-3810394368441404964">IV. Cấu trúc repository</a></li><li><a href="#s-3657304656982479718">V. Kế hoạch chi tiết</a><ul><li><a href="#s-90957922571286592">R1: Khởi tạo và phạm vi (ngày 1–2)</a></li><li><a href="#s-888094804578591064">R2: Khảo sát và công nghệ (ngày 3–6)</a></li><li><a href="#s-5332629134678660480">R3: Phân tích yêu cầu (ngày 4–8)</a></li><li><a href="#s-7664646446134542324">R4: Kiến trúc, Database, API, Realtime, Bảo mật (ngày 8–13)</a></li><li><a href="#s-1685793417159981604">R5: UI/UX và thương hiệu (ngày 8–14)</a></li><li><a href="#s-6798005976352938036">R6: PoC và UML (ngày 12–17)</a></li><li><a href="#s-3094679355158108577">R7: Kế hoạch phát triển, kiểm thử, nghiệm thu (ngày 18–21)</a></li></ul></li><li><a href="#s-3639069800412983751">VI. Điều kiện chuyển sang Phase 1</a></li><li><a href="#s-7226374300786925637">VII. Khi trễ tiến độ</a></li></ul></details></nav>
+<p><strong>Phase 0: Research, Analysis &amp; System Design</strong></p>
+<p>Kế hoạch dành cho nhóm 2 thành viên, định hướng từ đồ án Fullstack phát triển lên đồ án tốt nghiệp ngành Công nghệ thông tin, chuyên ngành Phát triển phần mềm.</p>
+<p>Mục tiêu là hoàn thiện nền tảng nghiên cứu, phân tích, thiết kế và đặc tả trước khi lập trình chính thức; hạn chế đổi kiến trúc giữa chừng, tránh nghiên cứu trùng lặp và bảo đảm hai thành viên cùng định hướng.</p>
+<hr />
+<h2 id="s-1436953585591397310">I. Tổng quan</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tên dự án</td>
+<td>Yumo</td>
+</tr>
+<tr>
+<td>Loại dự án</td>
+<td>Ứng dụng nhắn tin và giao tiếp trực tuyến</td>
+</tr>
+<tr>
+<td>Quy mô</td>
+<td>2 thành viên</td>
+</tr>
+<tr>
+<td>Thời gian</td>
+<td>3 tuần (21 ngày)</td>
+</tr>
+<tr>
+<td>Lịch đề xuất</td>
+<td>2026-12-28 đến 2027-01-17</td>
+</tr>
+<tr>
+<td>Khối lượng dự kiến</td>
+<td>Khoảng 122 giờ công toàn nhóm</td>
+</tr>
+<tr>
+<td>Quản lý dự án</td>
+<td>GitLab</td>
+</tr>
+<tr>
+<td>Tài liệu</td>
+<td>Markdown</td>
+</tr>
+<tr>
+<td>Sơ đồ</td>
+<td>Mermaid, PlantUML, Draw.io</td>
+</tr>
+<tr>
+<td>Thiết kế giao diện</td>
+<td>Figma</td>
+</tr>
+<tr>
+<td>Phương pháp</td>
+<td>Nghiên cứu song song, kiểm duyệt chéo</td>
+</tr>
+<tr>
+<td>Đầu ra</td>
+<td>Bộ tài liệu đủ cơ sở để triển khai</td>
+</tr>
+<tr>
+<td>Lập trình</td>
+<td>Chỉ làm PoC khi cần kiểm chứng</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s-2436732665326897788">Nguyên tắc chung</h3>
+<ul>
+<li>Một nguồn tài liệu chính thức duy nhất trên GitLab.</li>
+<li>Mỗi tài liệu có một người phụ trách và một người kiểm duyệt.</li>
+<li>Không quyết định công nghệ khi chưa nghiên cứu.</li>
+<li>Không tự ý mở rộng phạm vi.</li>
+<li>Mọi quyết định quan trọng đều có căn cứ.</li>
+<li>Mọi yêu cầu phải truy vết được.</li>
+<li>Không viết tài liệu hình thức để tăng số lượng.</li>
+<li>Không bịa kết quả khảo sát, thử nghiệm hoặc benchmark.</li>
+<li>Tài liệu được cập nhật xuyên suốt vòng đời dự án.</li>
+</ul>
+<hr />
+<h2 id="s-2932944836475556930">II. Lộ trình tổng thể</h2>
+<div class="flow"><span>R1 Khởi tạo và phạm vi</span><i>↓</i><span>R2 Khảo sát, công nghệ &nbsp;+&nbsp; R3 Yêu cầu</span><i>↓</i><span>R4 Kiến trúc, DB, API, bảo mật &nbsp;+&nbsp; R5 UI/UX</span><i>↓</i><span>R6 PoC và UML</span><i>↓</i><span>R7 Kế hoạch và nghiệm thu (chưa đạt thì khắc phục)</span><i>↓</i><span>Phase 1 Development</span></div>
+
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Giai đoạn</th>
+<th>Ngày</th>
+<th>Phụ trách</th>
+<th>Giờ A / B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Khởi tạo và phạm vi</td>
+<td>1–2</td>
+<td>Cả hai</td>
+<td>5 / 5</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Khảo sát và công nghệ</td>
+<td>3–6</td>
+<td>A, B</td>
+<td>8 / 10</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Phân tích yêu cầu</td>
+<td>4–8</td>
+<td>A</td>
+<td>13 / 5</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Kiến trúc, DB, API, Realtime, Bảo mật</td>
+<td>8–13</td>
+<td>B</td>
+<td>9 / 21</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>UI/UX và thương hiệu</td>
+<td>8–14</td>
+<td>A</td>
+<td>15 / 3</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>PoC và UML</td>
+<td>12–17</td>
+<td>Cả hai</td>
+<td>7 / 11</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Kế hoạch, kiểm thử, nghiệm thu</td>
+<td>18–21</td>
+<td>Cả hai</td>
+<td>5 / 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Các giai đoạn được làm song song khi đủ đầu vào. Quyết định phụ thuộc PoC chỉ chốt khi có bằng chứng.</p>
+<hr />
+<h2 id="s-2736152950186417838">III. Phân công</h2>
+<h3 id="s-3560587755915442461">Thành viên A: Product, Analysis &amp; Frontend</h3>
+<p>Khảo sát sản phẩm, phân tích nghiệp vụ, đặc tả yêu cầu, User Stories, Use Case, Business Rules, UI/UX, Design System, Frontend Architecture, User Flow, Accessibility, kiểm thử giao diện và nghiệp vụ.</p>
+<h3 id="s-8468070312347120786">Thành viên B: System, Backend &amp; Infrastructure</h3>
+<p>Nghiên cứu công nghệ, Backend Architecture, Database, API, WebSocket, Realtime, Authentication, Security, File Storage, Deployment, Performance, kiểm thử kỹ thuật.</p>
+<h3 id="s-1630922178315803816">Công việc chung</h3>
+<p>Mục tiêu và phạm vi, chốt chức năng, chọn công nghệ, kiến trúc tổng thể, hợp đồng API, UML liên tầng, PoC, kiểm toán tài liệu, kế hoạch phát triển, báo cáo. Mỗi Issue chung chỉ định một người tổng hợp bản cuối.</p>
+<h3 id="s-4650054010248601646">Ma trận trách nhiệm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Công việc</th>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Vision</td>
+<td>Chính</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>Project Scope</td>
+<td>Chung</td>
+<td>Chung</td>
+</tr>
+<tr>
+<td>Competitor Analysis</td>
+<td>Chính</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>Requirements, Business Rules</td>
+<td>Chính</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>Technology Research</td>
+<td>Review</td>
+<td>Chính</td>
+</tr>
+<tr>
+<td>System Architecture</td>
+<td>Chung</td>
+<td>Chung</td>
+</tr>
+<tr>
+<td>Frontend Design, UI/UX</td>
+<td>Chính</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>Backend Design, Database, API</td>
+<td>Review</td>
+<td>Chính</td>
+</tr>
+<tr>
+<td>Realtime, Security</td>
+<td>Review</td>
+<td>Chính</td>
+</tr>
+<tr>
+<td>UML nghiệp vụ</td>
+<td>Chính</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>UML kỹ thuật</td>
+<td>Review</td>
+<td>Chính</td>
+</tr>
+<tr>
+<td>Testing Strategy, PoC</td>
+<td>Chung</td>
+<td>Chung</td>
+</tr>
+<tr>
+<td>Documentation Audit</td>
+<td>Kiểm phần B</td>
+<td>Kiểm phần A</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="s-3810394368441404964">IV. Cấu trúc repository</h2>
+<pre><code class="language-text">Yumo/
+├── README.md
+├── AGENTS.md
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── .gitignore
+├── .editorconfig
+├── .gitlab/
+│   ├── issue_templates/         # Research, Documentation, Decision, Task
+│   └── merge_request_templates/ # Default
+├── assets/branding/             # svg, png
+├── docs/
+│   ├── overview.md
+│   ├── plan.md
+│   ├── research.md
+│   ├── requirements.md
+│   ├── architecture.md
+│   ├── database.md
+│   ├── api/                     # openapi.yaml, events.md
+│   ├── security.md
+│   ├── ui-ux.md
+│   ├── testing.md
+│   ├── decisions/               # ADR-NNN-title.md
+│   ├── diagrams/
+│   └── audit.md
+└── prototypes/
+</code></pre>
+<p>Không tạo file rỗng. Chỉ tách file khi nội dung đủ lớn.</p>
+<hr />
+<h2 id="s-3657304656982479718">V. Kế hoạch chi tiết</h2>
+<h3 id="s-90957922571286592">R1: Khởi tạo và phạm vi (ngày 1–2)</h3>
+<h4 id="s-250012695253234354">Môi trường</h4>
+<ul>
+<li class="c">☐ Khởi tạo repository GitLab, phân quyền, bảo vệ branch <code>main</code>.</li>
+<li class="c">☐ Thiết lập Issues, Issue Board, Milestones, Labels.</li>
+<li class="c">☐ Tạo mẫu Issue và Merge Request.</li>
+<li class="c">☐ Thống nhất quy chuẩn commit, Markdown, đặt tên.</li>
+<li class="c">☐ Thiết lập quản lý tài liệu tham khảo.</li>
+<li class="c">☐ Tạo <code>AGENTS.md</code> và quy tắc dùng AI.</li>
+<li class="c">☐ Đưa logo vào <code>assets/branding/</code>, tạo không gian Figma chung.</li>
+</ul>
+<h4 id="s-6310163324763974809">Bài toán</h4>
+<ul>
+<li>Yumo giải quyết vấn đề gì, cho ai, trong bối cảnh nào?</li>
+<li>Điểm khác biệt dự kiến là gì?</li>
+<li>Cần giải quyết vấn đề kỹ thuật nào?</li>
+<li>Giá trị học thuật nằm ở đâu?</li>
+<li>Tiêu chí nào chứng minh dự án thành công?</li>
+</ul>
+<h4 id="s-6259930227955856255">Phạm vi (MoSCoW)</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Must Have</td>
+<td>Bắt buộc hoàn thành</td>
+</tr>
+<tr>
+<td>Should Have</td>
+<td>Quan trọng, làm sau phần cốt lõi</td>
+</tr>
+<tr>
+<td>Could Have</td>
+<td>Mở rộng nếu đủ nguồn lực</td>
+</tr>
+<tr>
+<td>Won't Have</td>
+<td>Ngoài phạm vi phiên bản hiện tại</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Module</th>
+<th>ID</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUTH</td>
+<td>Xác thực và tài khoản</td>
+<td>SEARCH</td>
+<td>Tìm kiếm</td>
+</tr>
+<tr>
+<td>USER</td>
+<td>Hồ sơ người dùng</td>
+<td>CALL</td>
+<td>Gọi thoại và video</td>
+</tr>
+<tr>
+<td>CONTACT</td>
+<td>Bạn bè và danh bạ</td>
+<td>PRIVACY</td>
+<td>Quyền riêng tư</td>
+</tr>
+<tr>
+<td>CONV</td>
+<td>Cuộc trò chuyện</td>
+<td>ADMIN</td>
+<td>Quản trị hệ thống</td>
+</tr>
+<tr>
+<td>MSG</td>
+<td>Tin nhắn</td>
+<td>AI</td>
+<td>Tính năng AI</td>
+</tr>
+<tr>
+<td>GROUP</td>
+<td>Nhóm trò chuyện</td>
+<td>SETTINGS</td>
+<td>Cài đặt</td>
+</tr>
+<tr>
+<td>MEDIA</td>
+<td>Ảnh, video, tệp</td>
+<td>DEVICE</td>
+<td>Quản lý thiết bị</td>
+</tr>
+<tr>
+<td>RTC</td>
+<td>Giao tiếp thời gian thực</td>
+<td>NOTI</td>
+<td>Thông báo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đây là danh sách ứng viên, chưa phải cam kết. Đề xuất để CALL và AI ở mức Won't Have cho phiên bản đầu.</p>
+<p>Chốt 4 mốc: MVP môn học, bản Fullstack hoàn thiện, bản mở rộng tốt nghiệp, hướng nghiên cứu tương lai.</p>
+<p><strong>Đầu ra:</strong> <code>overview.md</code> (vision, scope, feature catalog, glossary), <code>plan.md</code>, đề cương sơ bộ.</p>
+<p><strong>Nghiệm thu:</strong></p>
+<ul>
+<li class="c">☐ Cả hai tạo được Issue, branch, Merge Request và review.</li>
+<li class="c">☐ Mỗi chức năng có mã và mức ưu tiên.</li>
+<li class="c">☐ Có danh sách ngoài phạm vi, giới hạn thời gian và nguồn lực.</li>
+<li class="c">☐ Hai thành viên đồng thuận.</li>
+</ul>
+<hr />
+<h3 id="s-888094804578591064">R2: Khảo sát và công nghệ (ngày 3–6)</h3>
+<h4 id="s-8953435099146426445">Sản phẩm tham khảo (A)</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ứng dụng</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zalo</td>
+<td>Trải nghiệm người dùng Việt Nam</td>
+</tr>
+<tr>
+<td>Messenger</td>
+<td>Luồng trò chuyện và tương tác</td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td>Quản lý nhóm, tệp, tìm kiếm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Discord, WhatsApp, Signal chỉ xem thêm khi có câu hỏi cụ thể về phân quyền, đa thiết bị hoặc bảo mật.</p>
+<h4 id="s-2028119386244920883">Giải pháp kỹ thuật (B)</h4>
+<ul>
+<li>Tối đa 2 dự án mã nguồn mở (ví dụ Rocket.Chat, Zulip).</li>
+<li>Thư viện realtime, UI chat và xử lý tệp liên quan đến stack ứng viên.</li>
+</ul>
+<p><strong>Tiêu chí:</strong> Functional, UI/UX, Architecture (khi có nguồn xác minh), Performance, Security, Maintainability, License, Complexity, Applicability.</p>
+<p><strong>Quy tắc:</strong></p>
+<ul>
+<li>Ưu tiên tài liệu chính thức và mã nguồn gốc.</li>
+<li>Ghi URL, phiên bản, ngày truy cập.</li>
+<li>Phân biệt quan sát với suy luận; không đoán kiến trúc app đóng.</li>
+<li>Kiểm tra giấy phép trước khi dùng lại mã.</li>
+<li>Không lấy benchmark bên ngoài làm kết quả của Yumo.</li>
+</ul>
+<h4 id="s-2885145969374557430">Công nghệ ứng viên</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Ứng viên</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>React, Vue, Angular</td>
+</tr>
+<tr>
+<td>Frontend Framework</td>
+<td>Next.js, Nuxt hoặc SPA</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Spring Boot, NestJS, ASP.NET Core</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL, MySQL, MongoDB</td>
+</tr>
+<tr>
+<td>Realtime</td>
+<td>WebSocket, Socket.IO, SignalR</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Redis hoặc không dùng</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Session, JWT, OAuth/OIDC</td>
+</tr>
+<tr>
+<td>File Storage</td>
+<td>Local, S3-compatible</td>
+</tr>
+<tr>
+<td>ORM, Testing</td>
+<td>Theo hệ sinh thái đã chọn</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Tailwind CSS, component library, CSS thuần</td>
+</tr>
+<tr>
+<td>State Management</td>
+<td>Theo framework</td>
+</tr>
+<tr>
+<td>Voice &amp; Video</td>
+<td>WebRTC nếu thuộc phạm vi</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Docker, VPS hoặc nền tảng phù hợp</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>GitLab CI/CD</td>
+</tr>
+</tbody>
+</table></div>
+<p>Không mặc định chọn công nghệ nào. Kiểm tra stack bắt buộc của môn học, giấy phép và tương thích trước; mỗi nhóm so sánh tối đa 2–3 ứng viên.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tiêu chí chấm</th>
+<th>Trọng số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phù hợp yêu cầu dự án</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Khả năng triển khai của nhóm</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Độ phức tạp</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Hiệu năng</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Khả năng bảo trì</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Tài liệu và hệ sinh thái</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Chi phí</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Khả năng triển khai (deploy)</td>
+<td>5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Đầu ra:</strong> <code>research.md</code> (đối thủ, mã nguồn mở, khả thi, nguồn, đề xuất cải tiến), ADR công nghệ, danh sách phiên bản, danh sách cần PoC.</p>
+<p><strong>Nghiệm thu:</strong></p>
+<ul>
+<li class="c">☐ Biết nên học gì, tránh gì, khác biệt ở đâu.</li>
+<li class="c">☐ Có lý do chọn và loại.</li>
+<li class="c">☐ Công nghệ hợp năng lực nhóm, không có xung đột đã biết chưa xử lý.</li>
+<li class="c">☐ Đã kiểm tra giấy phép.</li>
+<li class="c">☐ Quyết định thiếu bằng chứng được đánh dấu.</li>
+</ul>
+<hr />
+<h3 id="s-5332629134678660480">R3: Phân tích yêu cầu (ngày 4–8)</h3>
+<p><strong>Phụ trách:</strong> A. <strong>Kiểm duyệt:</strong> B.</p>
+<p><strong>Tác nhân xem xét:</strong> khách, người dùng, thành viên nhóm, quản trị viên nhóm, chủ nhóm, quản trị hệ thống, dịch vụ bên ngoài. Chỉ giữ vai trò trong phạm vi.</p>
+<h4 id="s-1140659780801039596">Yêu cầu chức năng</h4>
+<p>Mỗi yêu cầu Must Have gồm: mã, tên, mục đích, tác nhân, ưu tiên, điều kiện đầu vào, luồng chính, luồng thay thế, luồng ngoại lệ, điều kiện đầu ra, quy tắc nghiệp vụ, tiêu chí nghiệm thu, phụ thuộc, liên kết tài liệu. Should/Could Have chỉ cần user story.</p>
+<h4 id="s-9143070038185421957">Yêu cầu phi chức năng</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Độ trễ, thời gian phản hồi</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Xử lý lỗi</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Duy trì dịch vụ</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Xác thực, phân quyền, bảo vệ dữ liệu</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>Dễ sử dụng</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Khả năng tiếp cận</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>Trình duyệt, thiết bị</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Bảo trì</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Mở rộng</td>
+</tr>
+<tr>
+<td>Recoverability</td>
+<td>Phục hồi</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>Quyền riêng tư</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mỗi yêu cầu có tiêu chí và điều kiện đo. Con số chưa xác minh ghi là mục tiêu dự kiến.</p>
+<h4 id="s-5041604177191253678">Tình huống ngoại lệ</h4>
+<ul>
+<li>Gửi tin khi mất mạng.</li>
+<li>Người nhận ngoại tuyến.</li>
+<li>Gửi trùng, tin đến sai thứ tự.</li>
+<li>Thu hồi khi người nhận đã đọc.</li>
+<li>Người dùng bị chặn.</li>
+<li>Thành viên bị xóa khỏi nhóm; chủ nhóm rời nhóm.</li>
+<li>Đăng nhập nhiều thiết bị; phiên hết hạn.</li>
+<li>Upload gián đoạn.</li>
+<li>Hai thiết bị cập nhật cùng dữ liệu.</li>
+<li>Máy chủ khởi động lại khi đang gửi tin.</li>
+</ul>
+<p><strong>Đầu ra:</strong> <code>requirements.md</code> (business analysis, SRS, user stories, use case, business rules, permission matrix).</p>
+<p><strong>Nghiệm thu:</strong></p>
+<ul>
+<li class="c">☐ 100% Must Have có đặc tả và tiêu chí nghiệm thu.</li>
+<li class="c">☐ Không còn mâu thuẫn nghiệp vụ nghiêm trọng.</li>
+<li class="c">☐ Đã xác định ngoại lệ quan trọng.</li>
+</ul>
+<hr />
+<h3 id="s-7664646446134542324">R4: Kiến trúc, Database, API, Realtime, Bảo mật (ngày 8–13)</h3>
+<p><strong>Phụ trách:</strong> B; kiến trúc tổng thể do cả hai chốt.</p>
+<h4 id="s-4587678269169177480">Kiến trúc</h4>
+<p>So sánh Monolith, Modular Monolith, Microservices. Xác định module, tầng xử lý, ranh giới Frontend/Backend, luồng dữ liệu, giao tiếp đồng bộ và bất đồng bộ, dependency, validation, xử lý lỗi, xác thực và phân quyền, logging, file, cache, cấu hình môi trường, khả năng mở rộng.</p>
+<div class="flow"><span>Web Client</span><i>↓</i><span>HTTP API &nbsp;+&nbsp; Realtime Gateway</span><i>↓</i><span>Application Layer</span><i>↓</i><span>User/Auth · Conversation/Message · Media/Notification</span><i>↓</i><span>Database · File Storage · Cache nếu cần</span></div>
+
+<p>Ưu tiên xem xét Modular Monolith vì hợp nhóm hai người, dễ kiểm thử và triển khai. Đây là đề xuất, chưa phải quyết định.</p>
+<h4 id="s-6225543353840309828">Database</h4>
+<p><strong>Thực thể ứng viên:</strong> User, UserProfile, Session, Device, Contact, FriendRequest, Block, Conversation, Participant, Message, Attachment, Reaction, ReadReceipt, Notification, Report, Call. Chỉ giữ thực thể mà yêu cầu cần.</p>
+<ul>
+<li class="c">☐ Mô hình ý niệm, logic, vật lý và ERD.</li>
+<li class="c">☐ Khóa chính, khóa ngoại, quan hệ, ràng buộc, chuẩn hóa.</li>
+<li class="c">☐ Index, transaction.</li>
+<li class="c">☐ Xóa và thu hồi.</li>
+<li class="c">☐ Truy vấn lịch sử tin nhắn, phân trang.</li>
+<li class="c">☐ Migration và seed data.</li>
+</ul>
+<h4 id="s-1058584458850993034">API Contract</h4>
+<p>Ưu tiên Contract-first nếu hợp stack. Mỗi API có: endpoint, method, authentication, authorization, headers, path/query parameters, request, response, status code, error code, validation, ví dụ, yêu cầu liên quan.</p>
+<h4 id="s-6159858896104951301">Realtime Event Contract</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>message.send</code></td>
+<td>Gửi tin nhắn</td>
+</tr>
+<tr>
+<td><code>message.created</code></td>
+<td>Nhận tin mới</td>
+</tr>
+<tr>
+<td><code>message.ack</code></td>
+<td>Xác nhận xử lý</td>
+</tr>
+<tr>
+<td><code>message.updated</code></td>
+<td>Chỉnh sửa</td>
+</tr>
+<tr>
+<td><code>message.recalled</code></td>
+<td>Thu hồi</td>
+</tr>
+<tr>
+<td><code>message.read</code></td>
+<td>Đã đọc</td>
+</tr>
+<tr>
+<td><code>typing.start</code> / <code>typing.stop</code></td>
+<td>Bắt đầu / dừng nhập</td>
+</tr>
+<tr>
+<td><code>presence.changed</code></td>
+<td>Đổi trạng thái</td>
+</tr>
+<tr>
+<td><code>conversation.updated</code></td>
+<td>Cập nhật hội thoại</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mỗi event xác định bên gửi, bên nhận, payload, quyền, lỗi, ACK, hành vi khi kết nối lại.</p>
+<h4 id="s-1566496775929000902">Độ tin cậy Realtime</h4>
+<ul>
+<li>Client message ID để chống gửi trùng.</li>
+<li>Thứ tự tin do server quy định trong từng hội thoại.</li>
+<li>Đồng bộ tin còn thiếu sau reconnect.</li>
+<li>Phân biệt trạng thái sending, sent, delivered, read, failed.</li>
+<li>Heartbeat và xử lý presence đa thiết bị.</li>
+</ul>
+<h4 id="s-1070124304201096191">Bảo mật</h4>
+<ul>
+<li>Băm mật khẩu bằng thuật toán chuyên dụng.</li>
+<li>Quản lý vòng đời session/token, đăng xuất và thu hồi.</li>
+<li>Kiểm tra quyền theo từng hội thoại ở cả HTTP và WebSocket.</li>
+<li>Rate limit cho đăng nhập và gửi tin.</li>
+<li>Kiểm tra loại và kích thước tệp.</li>
+<li>Chống XSS, CSRF (nếu dùng cookie), injection.</li>
+<li>Quản lý secret, không commit vào repo.</li>
+</ul>
+<p><strong>Đầu ra:</strong> <code>architecture.md</code>, <code>database.md</code>, <code>api/openapi.yaml</code>, <code>api/events.md</code> (kèm error codes), <code>security.md</code>, ADR, Context/Component/Deployment diagram.</p>
+<p><strong>Nghiệm thu:</strong></p>
+<ul>
+<li class="c">☐ Thống nhất trách nhiệm module, cách giao tiếp, nơi lưu dữ liệu, luồng chính.</li>
+<li class="c">☐ A dựng được giao diện bằng mock data mà không phải đoán cấu trúc.</li>
+</ul>
+<hr />
+<h3 id="s-1685793417159981604">R5: UI/UX và thương hiệu (ngày 8–14)</h3>
+<p><strong>Phụ trách:</strong> A.</p>
+<h4 id="s-290100629644253039">Brand</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Giá trị đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td><code>#FFAE0C</code></td>
+</tr>
+<tr>
+<td>Dark</td>
+<td><code>#111111</code></td>
+</tr>
+<tr>
+<td>White</td>
+<td><code>#FFFFFF</code></td>
+</tr>
+<tr>
+<td>Cream</td>
+<td><code>#FFF6E3</code></td>
+</tr>
+<tr>
+<td>Logo</td>
+<td>Chim én ngậm phong thư</td>
+</tr>
+<tr>
+<td>Phong cách</td>
+<td>Tối giản, hiện đại, thân thiện</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kiểm tra độ tương phản trước khi đưa vào Design System.</p>
+<h4 id="s-5603319470053567349">Design System</h4>
+<ul>
+<li><strong>Token:</strong> màu, typography, spacing, radius, elevation, grid, icon, breakpoint.</li>
+<li><strong>Component:</strong> Button, Input, Modal, Dropdown, Tooltip, Toast, Avatar, Badge, Chat Bubble, Composer, Context Menu, Navigation, Skeleton.</li>
+<li><strong>Accessibility</strong> áp dụng cho mọi component.</li>
+</ul>
+<h4 id="s-1222198129092024045">Màn hình xem xét</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Màn hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentication</td>
+<td>Đăng nhập, đăng ký, quên mật khẩu</td>
+</tr>
+<tr>
+<td>Home</td>
+<td>Danh sách hội thoại</td>
+</tr>
+<tr>
+<td>Messaging</td>
+<td>Chat cá nhân, chat nhóm</td>
+</tr>
+<tr>
+<td>Contacts</td>
+<td>Danh bạ, lời mời</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>Xem, sửa hồ sơ</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Tạo, quản lý nhóm</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Xem ảnh, video, tệp</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Tìm người dùng, tin nhắn</td>
+</tr>
+<tr>
+<td>Settings, Privacy</td>
+<td>Tài khoản, quyền riêng tư, chặn</td>
+</tr>
+<tr>
+<td>Notification</td>
+<td>Thông báo</td>
+</tr>
+<tr>
+<td>Admin, Call</td>
+<td>Nếu thuộc phạm vi</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Trạng thái:</strong> Default, Hover, Focus, Disabled, Loading, Empty, Error, Offline, Reconnecting, Permission Denied, Sending, Sent, Delivered, Read, Failed.</p>
+<p><strong>Đầu ra:</strong> <code>ui-ux.md</code> (brand, design system, screen inventory, user flow, link Figma), wireframe, mockup và prototype cho luồng chính.</p>
+<p><strong>Nghiệm thu:</strong></p>
+<ul>
+<li class="c">☐ Mỗi Must Have cần giao diện đều có màn hình hoặc luồng.</li>
+<li class="c">☐ Thống nhất màu và component.</li>
+<li class="c">☐ Luồng khớp Use Case, dữ liệu khớp API Contract.</li>
+</ul>
+<hr />
+<h3 id="s-6798005976352938036">R6: PoC và UML (ngày 12–17)</h3>
+<p><strong>Phụ trách:</strong> cả hai.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>PoC</th>
+<th>Kiểm chứng</th>
+<th>Đạt khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Realtime</td>
+<td>Gửi, ACK, ngắt mạng, reconnect</td>
+<td>Không mất, không trùng, đúng thứ tự</td>
+</tr>
+<tr>
+<td>2. Auth</td>
+<td>Xác thực trên HTTP và WebSocket</td>
+<td>Truy cập trái quyền bị từ chối</td>
+</tr>
+<tr>
+<td>3. Upload (nếu MEDIA là Must Have)</td>
+<td>Tải tệp, lỗi giữa chừng</td>
+<td>Xử lý lỗi đúng, chặn tệp không hợp lệ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ghi lại môi trường, bước chạy, kết quả thật và giới hạn.</p>
+<p><strong>UML cho luồng quan trọng:</strong> sequence (đăng nhập, gửi tin, reconnect), state machine (tin nhắn), activity (quản lý nhóm), class/component khi cần.</p>
+<p><strong>Đầu ra:</strong> <code>prototypes/</code>, <code>diagrams/</code>, ADR cập nhật Accepted hoặc Rejected.</p>
+<p><strong>Nghiệm thu:</strong></p>
+<ul>
+<li class="c">☐ PoC-1 và PoC-2 đạt, hoặc có phương án thay thế được cả hai duyệt.</li>
+<li class="c">☐ Sơ đồ khớp API và database.</li>
+</ul>
+<hr />
+<h3 id="s-3094679355158108577">R7: Kế hoạch phát triển, kiểm thử, nghiệm thu (ngày 18–21)</h3>
+<p><strong>Phụ trách:</strong> cả hai.</p>
+<ul>
+<li class="c">☐ Roadmap, sprint, ước lượng, phân công Phase 1.</li>
+<li class="c">☐ Setup guide, coding conventions, git workflow, deployment, CI/CD.</li>
+<li class="c">☐ Danh sách rủi ro và cách xử lý.</li>
+<li class="c">☐ Test plan, test case cho Must Have, chỉ tiêu hiệu năng dự kiến.</li>
+<li class="c">☐ Ma trận truy vết: chức năng, yêu cầu, API/event, test case.</li>
+<li class="c">☐ Kiểm toán chéo: A kiểm phần B, B kiểm phần A.</li>
+<li class="c">☐ Dành ngày 21 để sửa lỗi.</li>
+</ul>
+<p><strong>Đầu ra:</strong> <code>plan.md</code>, <code>testing.md</code>, <code>audit.md</code>.</p>
+<hr />
+<h2 id="s-3639069800412983751">VI. Điều kiện chuyển sang Phase 1</h2>
+<ul>
+<li class="c">☐ Phạm vi đã khóa, hai thành viên đồng thuận.</li>
+<li class="c">☐ Must Have truy vết được đến API/event, giao diện và test.</li>
+<li class="c">☐ Stack và kiến trúc có ADR Accepted.</li>
+<li class="c">☐ PoC bắt buộc có kết quả thật.</li>
+<li class="c">☐ Không còn lỗi kiểm toán nghiêm trọng.</li>
+<li class="c">☐ Setup guide và roadmap dùng được.</li>
+</ul>
+<h2 id="s-7226374300786925637">VII. Khi trễ tiến độ</h2>
+<p>Cắt lần lượt: prototype màn phụ, khảo sát mã nguồn mở, sơ đồ phụ, đặc tả Should/Could.</p>
+<p><strong>Không cắt:</strong> phạm vi, đặc tả Must Have, API contract, bảo mật, PoC-1 và PoC-2.</p></main></body></html>

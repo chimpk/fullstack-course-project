@@ -1,145 +1,82 @@
+# Yumo
 
-<div align="center">
+**Ứng dụng nhắn tin và giao tiếp trực tuyến**  
+Đồ án môn học **Fullstack Web Development** · Học kỳ 2, năm học **2026–2027** · **Nhóm 1** (lớp học phần)  
+Khoa Công nghệ Thông tin · Đại học Tôn Đức Thắng (Ton Duc Thang University)
 
-# FULLSTACK WEB DEVELOPMENT
-
-**Academic Team Project · Ton Duc Thang University**
-
-![Status](https://img.shields.io/badge/Status-Planning-EAB308?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-0.0.0-2563EB?style=for-the-badge)
-![Semester](https://img.shields.io/badge/Semester-2026--2027-64748B?style=for-the-badge)
-
-[Overview](#overview) •
-[Tech Stack](#tech-stack) •
-[Roadmap](#roadmap) •
-[Documentation](#documentation) •
-[Team](#team)
-
-</div>
+![Phase](https://img.shields.io/badge/Phase-R0%20In%20Review-FFAE0C?style=flat-square)
+![Version](https://img.shields.io/badge/Version-0.0.0-111111?style=flat-square)
+![Course](https://img.shields.io/badge/TDTU-Fullstack%202026--2027-64748B?style=flat-square)
 
 ---
 
-## Overview
+## Tổng quan
 
-An academic project developed as part of the
-Fullstack Web Development course at Ton Duc Thang University.
+**Yumo** là dự án nhóm 2 thành viên định hướng từ đồ án cuối kỳ môn **Fullstack Web Development** phát triển lên đồ án tốt nghiệp ngành CNTT (chuyên ngành Phát triển phần mềm).
 
-The project is currently in the planning phase.
-The topic, requirements, and technology stack
-will be determined during development.
+Hiện dự án đang ở giai đoạn **R0 — Research Foundation & Repository Scaffolding** (trạng thái **`In Review`**, chưa khởi tạo mã nguồn ứng dụng).
 
-| Information | Details |
+| Thông tin | Chi tiết |
 | :--- | :--- |
-| University | Ton Duc Thang University |
-| Faculty | Information Technology |
-| Course | Fullstack Web Development |
-| Academic Year | 2026–2027 |
-| Project Name | TBD |
-| Project Status | Planning |
+| Tên dự án / Tên nhóm | **Yumo** |
+| Học kỳ / Năm học | Học kỳ 2, 2026–2027 |
+| Lớp / Nhóm học phần | Nhóm 1 |
+| Giảng viên hướng dẫn | **ThS.NCS. Vũ Đình Hồng** ([vudinhhong@tdtu.edu.vn](mailto:vudinhhong@tdtu.edu.vn)) |
+| Repo làm việc chính (GitHub) | [chimpk/fullstack-course-project](https://github.com/chimpk/fullstack-course-project) |
+| Repo nộp bài (GitLab Khoa) | [Yumo / finalTerm](https://gitlab.duthu.net/yumo/finalterm) |
+| Kế hoạch Research (Google Docs) | [Kế hoạch chi tiết Research (R0–R7)](https://docs.google.com/document/d/1CN3oSmv81fQiVefmO-XnCmqzL_avoqF_rTL371uqSE0/edit) |
+| Phân chia công việc (Google Sheets) | [YUMO — Phân chia công việc](https://docs.google.com/spreadsheets/d/1jxLwg7GKGZctQDDaGos_dlo0bZ0q5_XhO1Mo3jqvP5M/edit) |
+| Figma Design | [Yumo Figma Workspace](https://www.figma.com/design/caWoQCx9eSncuEVKImJUIN/Untitled?node-id=0-1&t=svyDGjzDr9DPkG7J-1) *(có mật khẩu — liên hệ nhóm qua Email)* |
+| Kênh liên lạc chính | Email |
 
-## Tech Stack
+Chi tiết thành viên, cơ cấu điểm và các mốc thời gian nộp bài xem tại [`docs/R0-foundation/team-info.md`](./docs/R0-foundation/team-info.md).
 
-| Layer | Technology |
-| :--- | :--- |
-| Frontend | TBD |
-| Backend | TBD |
-| Database | TBD |
-| Authentication | TBD |
-| Testing | TBD |
-| Deployment | TBD |
+## Thành viên nhóm
 
-## Project Structure
+| Họ và tên | MSSV | Email | Vai trò (theo R0) |
+| :--- | :--- | :--- | :--- |
+| Trần Ngọc Tấn | `52400158` | `52400158@student.tdtu.edu.vn` | Product, Analysis & Frontend |
+| Nguyễn Văn Tài | `52400157` | `52400157@student.tdtu.edu.vn` | System, Backend & Infrastructure |
+
+## Cấu trúc Repository
 
 ```text
 .
-├── .github/       # GitHub configurations
-├── frontend/      # Client-side application
-├── backend/       # Server-side application
-├── database/      # Database schemas and migrations
-├── docs/          # Project documentation
-├── tests/         # Test suites
-├── scripts/       # Development utilities
-└── README.md
+├── .github/                  # Mẫu Issue & Pull Request (GitHub)
+├── assets/branding/          # Bộ logo Yumo (25 SVG + 25 PNG)
+├── docs/
+│   ├── R0-foundation/        # Quản trị Research, quy trình Git, AI rules, chuẩn tài liệu, team info
+│   ├── R1-project-foundation/# File rỗng chờ nghiên cứu R1
+│   ├── R2-research/          # File rỗng chờ nghiên cứu R2
+│   ├── R3-requirements/      # File rỗng chờ nghiên cứu R3
+│   ├── R4-architecture/      # File rỗng chờ nghiên cứu R4
+│   ├── R5-ui-ux/             # File rỗng chờ nghiên cứu R5
+│   ├── R6-validation/        # File rỗng chờ PoC & UML (R6)
+│   ├── R7-development-planning/ # File rỗng chờ kế hoạch & audit (R7)
+│   ├── decisions/            # Architecture Decision Records (ADR)
+│   └── references/           # Bản lưu tài liệu định hướng gốc
+├── prototypes/               # Nơi chứa PoC (R6)
+├── rubric/                   # Đề bài môn học
+├── AGENTS.md                 # Quy tắc ngắn gọn cho AI hỗ trợ
+├── CONTRIBUTING.md           # Hướng dẫn đóng góp & review
+└── CHANGELOG.md              # Lịch sử thay đổi
 ```
 
-## Roadmap
+## Lộ trình Research (R0–R7)
 
-- [x] Initialize repository
-- [ ] Select project topic
-- [ ] Define project requirements
-- [ ] Research and select technologies
-- [ ] Design system architecture
-- [ ] Design database
-- [ ] Design UI/UX
-- [ ] Implement frontend
-- [ ] Implement backend
-- [ ] Integrate system components
-- [ ] Testing and quality assurance
-- [ ] Deployment
-- [ ] Final report and presentation
+- [ ] **R0 — Foundation & Scaffolding** *(In Review: Trần Ngọc Tấn thực hiện, Nguyễn Văn Tài review)*
+- [ ] **R1 — Khởi tạo & phạm vi** (ngày 1–2)
+- [ ] **R2 — Khảo sát & công nghệ** (ngày 3–6)
+- [ ] **R3 — Phân tích yêu cầu** (ngày 4–8)
+- [ ] **R4 — Kiến trúc, DB, API, Realtime, Bảo mật** (ngày 8–13)
+- [ ] **R5 — UI/UX & thương hiệu** (ngày 8–14)
+- [ ] **R6 — PoC & UML** (ngày 12–17)
+- [ ] **R7 — Kế hoạch phát triển, kiểm thử, nghiệm thu** (ngày 18–21)
 
-## Getting Started
+## Tài liệu chính
 
-Setup instructions will be provided once the
-technology stack has been finalized.
-
-## Documentation
-
-| Document | Status |
-| :--- | :--- |
-| Project Proposal | Pending |
-| Software Requirements Specification | Pending |
-| System Architecture | Pending |
-| Database Design | Pending |
-| API Documentation | Pending |
-| UI/UX Design | Pending |
-| Testing Report | Pending |
-| Final Report | Pending |
-
-## Development Workflow
-
-| Branch | Purpose |
-| :--- | :--- |
-| `main` | Stable release |
-| `develop` | Development integration |
-| `feature/*` | New features |
-| `fix/*` | Bug fixes |
-| `docs/*` | Documentation |
-
-This project follows the Conventional Commits standard.
-
-```text
-feat: implement new feature
-fix: resolve existing issue
-docs: update documentation
-style: improve code formatting
-refactor: restructure existing code
-test: add test cases
-chore: update project configuration
-```
-
-## Team
-
-| Full Name | Student ID | Role |
-| :--- | :--- | :--- |
-| Trần Ngọc Tấn | TBD | TBD |
-| TBD | TBD | TBD |
-
-## Project Status
-
-> This repository is under active planning.
-> Features and technical decisions are subject to change.
-
----
-
-<div align="center">
-
-**TON DUC THANG UNIVERSITY**
-
-Faculty of Information Technology
-
-Fullstack Web Development · 2026–2027
-
-<sub>Designed, developed and maintained by the project team.</sub>
-
-</div>
+- Mục lục tài liệu: [`docs/README.md`](./docs/README.md)
+- Thông tin nhóm & quy định môn học: [`docs/R0-foundation/team-info.md`](./docs/R0-foundation/team-info.md)
+- Quy trình Git (GitHub + GitLab Khoa): [`docs/R0-foundation/git-workflow.md`](./docs/R0-foundation/git-workflow.md)
+- Hướng dẫn đóng góp: [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- Quy tắc sử dụng AI: [`AGENTS.md`](./AGENTS.md)
