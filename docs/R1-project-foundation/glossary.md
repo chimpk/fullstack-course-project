@@ -1,177 +1,199 @@
-# Yumo — Glossary
+# Yumo — Glossary (Bảng thuật ngữ)
 
-> **Phiên bản:** 1.0  
-> **Ngày cập nhật:** 27/12/2026  
-> **Trạng thái:** Thuật ngữ nền để nhóm thống nhất cách sử dụng  
-> **Loại tài liệu:** Glossary  
-> **Tài liệu liên quan:** [project-vision.md](project-vision.md), [project-scope.md](project-scope.md), [feature-catalog.md](feature-catalog.md), [project-roadmap.md](project-roadmap.md)
+| Thuộc tính | Giá trị |
+| :--- | :--- |
+| Mã tài liệu | `R1-GLOS-01` |
+| Trạng thái | `Draft` *(Trần Ngọc Tấn sửa dựa trên bản gốc của Nguyễn Văn Tài — cần họp nhóm chốt)* |
+| Phiên bản | `1.2.0` |
+| Ngày tạo | `2026-12-27` |
+| Owner | Trần Ngọc Tấn *(A — Product, Analysis & Frontend)* |
+| Reviewer | Nguyễn Văn Tài *(B — System, Backend & Infrastructure)* |
+| Nguồn tham chiếu | [`Do an cuoi ky Full-Stack.docx`](../../rubric/Do%20an%20cuoi%20ky%20Full-Stack.docx), [yumo-research-3w.html](../references/yumo-research-3w.html), [yumo-cau-hinh-tham-khao.html](../references/yumo-cau-hinh-tham-khao.html), [project-scope.md](./project-scope.md), [feature-catalog.md](./feature-catalog.md) |
 
 ---
 
 ## 1. Mục đích
 
-Glossary thống nhất cách hiểu và cách sử dụng các thuật ngữ xuất hiện trong tài liệu, trao đổi nhóm, source code, API, sơ đồ kiến trúc và báo cáo tốt nghiệp Yumo.
-
-Khi viết tài liệu hoặc đặt tên trong code, nhóm nên ưu tiên sử dụng cùng một thuật ngữ cho cùng một khái niệm. Một thuật ngữ không nên được dùng cho nhiều ý nghĩa khác nhau.
-
-## 2. Thuật ngữ sản phẩm và quản lý dự án
-
-| Thuật ngữ | Tiếng Việt / Giải thích | Cách hiểu trong Yumo |
-|---|---|---|
-| Yumo | Tên sản phẩm | Ứng dụng giao tiếp trực tuyến của đồ án. |
-| Project Vision | Tầm nhìn dự án | Mô tả vấn đề, đối tượng, mục đích, điểm khác biệt và giá trị học thuật. |
-| Project Scope | Phạm vi dự án | Xác định công việc nằm trong/ngoài dự án, giới hạn và sản phẩm bàn giao. |
-| PRD (Product Requirements Document) | Tài liệu yêu cầu sản phẩm | Tài liệu tổng hợp yêu cầu và hành vi sản phẩm. |
-| Feature Catalog | Danh mục tính năng | Danh sách module và chức năng, kèm mức ưu tiên. |
-| Glossary | Bảng thuật ngữ | Từ điển thuật ngữ dùng chung của dự án. |
-| Roadmap | Lộ trình phát triển | Các mốc phát triển sản phẩm theo thứ tự. |
-| MVP (Minimum Viable Product) | Sản phẩm khả dụng tối thiểu | Phiên bản có đủ chức năng cơ bản để người dùng thử và nhóm kiểm chứng giả định cốt lõi. |
-| MoSCoW | Phương pháp ưu tiên phạm vi | Must Have, Should Have, Could Have, Won't Have. |
-| Must Have | Bắt buộc | Module/chức năng cốt lõi trong phạm vi được nhóm cam kết. |
-| Should Have | Nên có | Quan trọng nhưng có thể xếp sau phần bắt buộc. |
-| Could Have | Có thể có | Phần mở rộng nếu đủ thời gian/nguồn lực. |
-| Won't Have | Không thực hiện trong phiên bản hiện tại | Nội dung chủ động loại khỏi phiên bản/phạm vi đang xét. |
-| Deliverable | Sản phẩm bàn giao | Source code, Docker config, tài liệu, báo cáo và bằng chứng kiểm thử. |
-| Acceptance Criteria | Tiêu chí nghiệm thu | Điều kiện cụ thể để xác định yêu cầu đã hoàn thành. |
-| Out of Scope | Ngoài phạm vi | Nội dung không thuộc cam kết bàn giao của phiên bản hiện tại. |
-| Full-stack Development | Phát triển Full-stack | Xây dựng cả Frontend, Backend và các thành phần dữ liệu/vận hành liên quan. |
-
-## 3. Thuật ngữ người dùng và giao tiếp
-
-| Thuật ngữ | Tiếng Việt / Giải thích | Cách hiểu trong Yumo |
-|---|---|---|
-| User | Người dùng | Tài khoản sử dụng Yumo. |
-| Profile | Hồ sơ người dùng | Tên hiển thị, avatar, giới thiệu và thông tin được phép công khai. |
-| Contact | Danh bạ | Danh sách quan hệ liên hệ/bạn bè. |
-| Friend Request | Lời mời kết bạn | Yêu cầu thiết lập quan hệ bạn bè. |
-| Private Chat / 1-1 Chat | Trò chuyện cá nhân | Hội thoại giữa hai người dùng. |
-| Group Chat | Trò chuyện nhóm | Hội thoại chung của các thành viên trong một nhóm; tối đa 20 thành viên, tính cả trưởng nhóm. |
-| Conversation | Cuộc trò chuyện / Hội thoại | Không gian chứa trao đổi giữa hai người hoặc một nhóm. |
-| Message | Tin nhắn | Nội dung hoặc sự kiện được gửi trong hội thoại. |
-| Multimedia Message | Tin nhắn đa phương tiện | Tin nhắn có ảnh, video hoặc tệp đính kèm. |
-| Attachment | Tệp đính kèm | File được gửi trong hội thoại. |
-| Preview | Xem trước | Hiển thị nội dung ảnh/tệp trước khi người dùng gửi hoặc mở. |
-| Presence | Trạng thái hiện diện | Trạng thái Online/Offline hoặc trạng thái kết nối của người dùng. |
-| Online | Đang trực tuyến | Ứng dụng có kết nối hợp lệ theo quy tắc Presence. |
-| Offline | Ngoại tuyến | Thiết bị/người dùng không có kết nối hoạt động. |
-| Typing Indicator | Chỉ báo đang soạn tin | Hiển thị thông tin người dùng đang nhập nội dung trong hội thoại. |
-| Sent | Đã gửi | Thiết bị gửi/Backend đã thực hiện bước gửi theo định nghĩa trạng thái của hệ thống. |
-| Delivered | Đã nhận | Thiết bị đích đã nhận và lưu tin nhắn thành công, được xác nhận bằng ACK. |
-| Read / Seen | Đã đọc/đã xem | Người nhận đã mở/xem tin nhắn theo quy tắc cập nhật trạng thái của ứng dụng. |
-| Ringing | Đang đổ chuông | Trạng thái cuộc gọi đang mời người nhận tham gia. |
-| Voice Room | Phòng thoại | Không gian thoại nhóm để thành viên tham gia âm thanh. |
-| Call Invite / Mention All | Lời mời/kêu gọi tham gia | Thông báo tới thành viên về phòng thoại; không tự bật micro/camera. |
-
-## 4. Thuật ngữ kiến trúc và lưu trữ dữ liệu
-
-| Thuật ngữ | Tiếng Việt / Giải thích | Cách hiểu trong Yumo |
-|---|---|---|
-| Frontend / Client | Ứng dụng phía người dùng | Giao diện và logic chạy trên thiết bị người dùng. |
-| Backend / Server | Hệ thống phía máy chủ | Xử lý API, xác thực, nghiệp vụ, định tuyến và sự kiện. |
-| API (Application Programming Interface) | Giao diện lập trình ứng dụng | Quy ước để client và service trao đổi dữ liệu. |
-| Central Database | Cơ sở dữ liệu trung tâm | Lưu tài khoản, hồ sơ cơ bản, bạn bè, nhóm, thành viên, thiết bị và metadata cần thiết. Không phải nơi lưu lâu dài toàn bộ nội dung chat trong kiến trúc hiện tại. |
-| Local Database | Cơ sở dữ liệu cục bộ | Database trên thiết bị người dùng, lưu lâu dài lịch sử tin nhắn và dữ liệu hội thoại cục bộ. |
-| Local-first | Ưu tiên lưu trữ cục bộ | Thiết bị là nơi lưu lâu dài nội dung hội thoại; hệ thống trung tâm hỗ trợ quản lý và đồng bộ khi cần. |
-| Metadata | Siêu dữ liệu | Dữ liệu mô tả/quản lý đối tượng, ví dụ ID nhóm, thành viên, thời gian tạo; không nhất thiết là nội dung tin nhắn. |
-| Message Queue | Hàng đợi tin nhắn | Thành phần tiếp nhận/giữ thông điệp chờ xử lý hoặc chuyển tiếp. |
-| Durable Queue / Durable Store | Hàng đợi/kho lưu tạm bền vững | Nơi lưu bản tin chờ có khả năng tồn tại qua restart theo mức bảo đảm đã thiết kế. Yumo cần nó cho tin nhắn offline. |
-| Temporary Message Relay | Chuyển tiếp tin nhắn tạm thời | Server giữ bản tin đã mã hóa đến khi thiết bị nhận ACK hoặc bản tin hết TTL. |
-| TTL (Time To Live) | Thời gian tồn tại | Thời hạn bản tin được giữ trong hàng đợi/kho tạm trước khi hết hạn. |
-| ACK (Acknowledgement) | Xác nhận | Tín hiệu xác nhận thiết bị nhận đã lưu tin nhắn thành công. |
-| Message ID | Định danh tin nhắn | ID duy nhất để tránh tạo bản sao và hỗ trợ đồng bộ. |
-| Sequence / Cursor | Số thứ tự / Mốc đồng bộ | Mốc dùng để thiết bị yêu cầu các tin nhắn/sự kiện sau lần đồng bộ gần nhất. |
-| Idempotency | Tính lặp an toàn | Gửi lại cùng một yêu cầu/sự kiện không tạo thêm kết quả trùng ngoài ý muốn. |
-| Retry | Thử lại | Gửi hoặc xử lý lại sau lỗi tạm thời. |
-| Sync / Synchronization | Đồng bộ | Đưa dữ liệu/trạng thái giữa thiết bị và hệ thống về trạng thái nhất quán theo quy tắc. |
-| Multi-device | Đa thiết bị | Một tài khoản sử dụng tối đa 3 thiết bị đăng nhập đồng thời. |
-| Primary Device | Thiết bị chính | Thiết bị xác nhận và truyền dữ liệu khi khôi phục lịch sử sang thiết bị mới. |
-| Device ID | Định danh thiết bị | Mã duy nhất dùng để nhận diện từng thiết bị đã liên kết với tài khoản. |
-| Backup | Sao lưu | Tạo bản sao dữ liệu để có thể khôi phục khi cần. |
-| Restore / Recovery | Khôi phục | Đưa dữ liệu từ thiết bị chính hoặc bản sao lưu sang thiết bị mới. |
-| Google Drive API | Giao diện lập trình Google Drive | API để ứng dụng tích hợp Drive theo quyền người dùng cấp; trong Yumo dùng cho sao lưu tùy chọn. |
-| Cache | Bộ nhớ đệm | Lưu tạm dữ liệu truy xuất thường xuyên để giảm thời gian đọc/tải cho Database chính. |
-| MongoDB | Hệ quản trị cơ sở dữ liệu tài liệu | Công nghệ đang được nhóm định hướng dùng làm Central Database; cần xác nhận trong thiết kế kỹ thuật. |
-| Redis | Kho dữ liệu trong bộ nhớ | Yumo dự kiến dùng cho Pub/Sub/Adapter và cache/trạng thái theo thiết kế. |
-
-## 5. Thuật ngữ thời gian thực và truyền thông
-
-| Thuật ngữ | Tiếng Việt / Giải thích | Cách hiểu trong Yumo |
-|---|---|---|
-| Real-time | Thời gian thực | Dữ liệu/sự kiện được truyền và cập nhật ngay khi phát sinh, không cần tải lại trang. |
-| WebSocket | Giao thức kết nối hai chiều | Dùng để trao đổi sự kiện liên tục giữa client và Backend. |
-| WebSocket Scaling | Mở rộng WebSocket | Cho phép nhiều Backend instance cùng xử lý kết nối thời gian thực. |
-| Redis Pub/Sub | Cơ chế xuất bản/đăng ký của Redis | Phát tán sự kiện giữa các Backend instance. Không phải kho lưu tin offline bền vững. |
-| Redis Adapter | Bộ chuyển tiếp/Adapter Redis | Adapter của thư viện realtime (ví dụ Socket.IO) dùng Redis để truyền sự kiện giữa các instance. Phải phù hợp với thư viện được chọn. |
-| Signaling Server | Máy chủ báo hiệu | Điều phối thông tin cần thiết để hai đầu thiết lập kết nối WebRTC; không nhất thiết truyền media. |
-| Handshake | Bắt tay kết nối | Quá trình trao đổi thông tin để thiết lập một kết nối hoặc phiên giao tiếp. |
-| WebRTC | Web Real-Time Communication | Công nghệ truyền âm thanh/video/dữ liệu thời gian thực giữa các thiết bị. |
-| Peer-to-Peer (P2P) | Ngang hàng | Hai thiết bị trao đổi media trực tiếp khi điều kiện mạng cho phép. |
-| ICE | Interactive Connectivity Establishment | Cơ chế tìm đường kết nối phù hợp giữa các peer trong WebRTC. |
-| STUN | Session Traversal Utilities for NAT | Hỗ trợ peer xác định địa chỉ/kết nối qua NAT. |
-| TURN | Traversal Using Relays around NAT | Relay media khi kết nối trực tiếp không khả thi. Việc triển khai cần được đánh giá theo hạ tầng. |
-| Media Stream | Luồng media | Dữ liệu âm thanh hoặc video truyền trong cuộc gọi. |
-| Mute / Unmute | Tắt/bật micro | Điều khiển việc gửi âm thanh của người tham gia. |
-| Camera Toggle | Bật/tắt camera | Điều khiển việc gửi hình ảnh video. |
-
-## 6. Thuật ngữ hạ tầng và vận hành
-
-| Thuật ngữ | Tiếng Việt / Giải thích | Cách hiểu trong Yumo |
-|---|---|---|
-| Docker | Công nghệ container | Đóng gói ứng dụng và môi trường chạy trong container. |
-| Container | Vùng chạy ứng dụng cô lập | Đơn vị triển khai của Frontend, Backend hoặc dịch vụ phụ trợ. |
-| Dockerfile | Tệp mô tả cách build image | Dùng để đóng gói một thành phần thành Docker image. |
-| Docker Compose | Công cụ điều phối nhiều container | Mô tả và khởi chạy nhiều services của Yumo qua một cấu hình. |
-| Service | Dịch vụ | Thành phần được định nghĩa trong Docker Compose, ví dụ Backend, MongoDB, Redis. |
-| Replica / Instance | Bản chạy / thực thể chạy | Một bản Backend đang hoạt động. |
-| Nginx | Web server/reverse proxy | Yumo dự kiến dùng làm Reverse Proxy và Load Balancer. |
-| Reverse Proxy | Proxy ngược | Nhận request từ client rồi chuyển tiếp đến service phía sau. |
-| Load Balancing | Cân bằng tải | Phân phối request hoặc kết nối đến nhiều Backend instance. |
-| Health Check | Kiểm tra sức khỏe dịch vụ | Kiểm tra instance còn hoạt động để quyết định có tiếp tục gửi request tới nó hay không. |
-| High Availability (HA) | Tính sẵn sàng cao | Khả năng duy trì dịch vụ khi một thành phần gặp lỗi. |
-| Fault Tolerance | Khả năng chịu lỗi | Khả năng tiếp tục hoạt động hoặc phục hồi có kiểm soát khi xảy ra lỗi. |
-| Scalability | Khả năng mở rộng | Khả năng tăng năng lực đáp ứng khi lượng người dùng/tải tăng. |
-| Horizontal Scaling | Mở rộng ngang | Tăng số instance chạy song song. |
-| Monitoring | Giám sát | Theo dõi trạng thái, tải và tình trạng hệ thống. |
-| Logging | Ghi nhật ký | Ghi sự kiện và lỗi để vận hành/gỡ lỗi. |
-| Pub/Sub | Publish/Subscribe | Mô hình một thành phần phát sự kiện, thành phần khác đăng ký nhận sự kiện. |
-| RabbitMQ | Message broker | Công nghệ có thể dùng cho hàng đợi/tác vụ bất đồng bộ; chưa bắt buộc trong baseline. |
-| Kafka | Event streaming platform | Công nghệ có thể xem xét cho luồng sự kiện/tác vụ bất đồng bộ; chưa bắt buộc trong baseline. |
-| Asynchronous Processing | Xử lý bất đồng bộ | Tác vụ được xử lý ngoài luồng request chính để giảm thời gian phản hồi. |
-| Performance Test | Kiểm thử hiệu năng | Đo thời gian phản hồi, throughput và tài nguyên khi có tải. |
-| Load Test | Kiểm thử tải | Kiểm tra hệ thống dưới mức tải dự kiến, ví dụ 1.000 người online. |
-| Stress Test | Kiểm thử sức chịu đựng | Tăng tải vượt ngưỡng để xác định điểm giới hạn và cách hệ thống suy giảm. |
-| Throughput | Thông lượng | Số request/sự kiện được xử lý trong một đơn vị thời gian. |
-| Latency | Độ trễ | Thời gian từ lúc gửi yêu cầu/sự kiện tới khi nhận phản hồi/kết quả. |
-
-## 7. Thuật ngữ bảo mật
-
-| Thuật ngữ | Tiếng Việt / Giải thích | Cách hiểu trong Yumo |
-|---|---|---|
-| Authentication | Xác thực | Kiểm tra người dùng/thiết bị có đúng danh tính đã khai báo hay không. |
-| Authorization | Phân quyền | Kiểm tra người dùng có quyền thực hiện hành động hay truy cập dữ liệu hay không. |
-| JWT (JSON Web Token) | Token xác thực | Token mang thông tin xác thực/claims, được Backend kiểm tra trước khi cho phép request. |
-| OAuth | Giao thức ủy quyền | Cơ chế người dùng cấp quyền cho Yumo truy cập dịch vụ như Google Drive. |
-| PIN | Mã số cá nhân | PIN sao lưu 6 chữ số trong quy trình khôi phục thiết bị; không phải khóa mã hóa duy nhất. |
-| Encryption | Mã hóa | Biến dữ liệu thành dạng không đọc được nếu không có khóa phù hợp. |
-| Encryption in Transit | Mã hóa khi truyền | Bảo vệ dữ liệu trên đường truyền mạng. |
-| Encryption at Rest | Mã hóa khi lưu | Bảo vệ dữ liệu khi được lưu trong thiết bị/kho lưu trữ. |
-| E2EE (End-to-End Encryption) | Mã hóa đầu cuối | Chỉ các đầu cuối có khóa thích hợp mới giải mã được nội dung; khác với chỉ mã hóa HTTPS hoặc hàng đợi. |
-| Secret | Bí mật xác thực | Mật khẩu, token, khóa hoặc thông tin không được commit lên Git. |
-| Least Privilege | Đặc quyền tối thiểu | Chỉ cấp quyền cần thiết cho người dùng/service. |
-
-## 8. Quy ước dùng thuật ngữ trong tài liệu và code
-
-1. Dùng **người dùng** cho User; dùng **thiết bị** cho Device; không gọi hai khái niệm này thay thế nhau.
-2. Dùng **hội thoại** cho Conversation; dùng **nhóm** cho Group; một nhóm có thể có một hội thoại nhóm.
-3. Dùng **đã gửi** (Sent), **đã nhận** (Delivered) và **đã xem** (Read/Seen) như ba trạng thái khác nhau.
-4. Dùng **ACK** cho xác nhận thiết bị đã lưu tin nhắn thành công; không dùng ACK để chỉ việc socket đã nhận dữ liệu vào RAM.
-5. Dùng **Central Database** cho dữ liệu hệ thống và **Local Database** cho lịch sử hội thoại lưu trên thiết bị.
-6. Dùng **Temporary Message Relay/Queue** cho tin nhắn chờ nhận; không gọi nó là kho lịch sử chat lâu dài.
-7. Dùng **Redis Pub/Sub/Adapter** cho truyền sự kiện giữa Backend instance; không coi nó là durable offline queue.
-8. Dùng **người dùng online đồng thời** cho mục tiêu 1.000 người; dùng **kết nối thiết bị** khi nói số lượng phiên/kết nối cụ thể.
-9. Dùng **thành viên nhóm** cho số người thuộc nhóm; dùng **người tham gia media đồng thời** cho số luồng thoại/video trong cuộc gọi.
-10. Viết hoa mã module thống nhất: AUTH, USER, CONTACT, CONV, MSG, GROUP, MEDIA, RTC, SEARCH, CALL, PRIVACY, ADMIN, AI, SETTINGS, DEVICE, NOTI.
+Thống nhất cách hiểu và cách dùng thuật ngữ trong tài liệu, API, mã nguồn, sơ đồ kiến trúc và báo cáo của **Yumo**. Các định nghĩa dưới đây mô tả **ý nghĩa kỹ thuật chung**; những quy ước riêng đang ở trạng thái đề xuất của Yumo được ghi rõ trong cột *Ghi chú áp dụng*.
 
 ---
 
-**Kết thúc — Glossary v1.0**
+## 2. Sản phẩm và quản lý dự án
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Yumo** | Tên sản phẩm | Ứng dụng nhắn tin và gọi điện trực tuyến thời gian thực của nhóm. | Đề tài 2 môn Fullstack Web Development; định hướng phát triển lên tốt nghiệp. |
+| **Core / Extended / Advanced / Experimental** | 4 tầng phạm vi sản phẩm | Phân tầng chức năng từ bắt buộc môn học (*Core*), tính năng chủ lực mở rộng (*Extended*), nâng cao (*Advanced*) đến thử nghiệm (*Experimental*). | Xem ánh xạ với Level 1–4 và M1–M4 tại [project-roadmap.md](./project-roadmap.md). |
+| **MoSCoW** | Phương pháp ưu tiên | Phân loại mức ưu tiên gồm `Must Have`, `Should Have`, `Could Have`, `Won't Have`. | Trong R1, MoSCoW áp dụng cho **bản nộp môn học v1.0**; ghi chú riêng nếu khác ở tốt nghiệp. |
+| **Deliverable** | Sản phẩm bàn giao | Các đầu ra bắt buộc khi nộp đồ án (source code, Docker Compose, báo cáo, video, `readme.txt`, `Nhom_X.xlsx`). | Quy định chi tiết tại [project-scope.md](./project-scope.md#6-sản-phẩm-bàn-giao-confirmed). |
+| **Acceptance Criteria** | Tiêu chí nghiệm thu | Điều kiện cụ thể, có thể kiểm chứng để xác định một yêu cầu/mốc đã đạt. | Đặc tả chi tiết cho từng FR ở R3. |
+| **Out of Scope** | Ngoài phạm vi | Hạng mục chủ động không đưa vào cam kết của phiên bản hiện tại. | Không đồng nghĩa với "ý tưởng tồi"; có thể xem xét ở mốc sau. |
+| **ADR** | Bản ghi quyết định kiến trúc | Tài liệu ngắn lưu bối cảnh, phương án, quyết định và hệ quả cho một quyết định lớn. | Lưu tại `docs/decisions/ADR-NNN-*.md`; chỉ đặt `Accepted` khi cả 2 thành viên duyệt. |
+| **MVP** | Sản phẩm khả dụng tối thiểu | Phiên bản nhỏ nhất chạy được để kiểm chứng các luồng cốt lõi. | Tương ứng mốc **M1** trong [project-roadmap.md](./project-roadmap.md). |
+
+---
+
+## 3. Người dùng và giao tiếp
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **User** | Người dùng | Tài khoản định danh trong hệ thống. | Phân biệt với **Device** (một User có thể có nhiều Device). |
+| **Profile** | Hồ sơ người dùng | Thông tin hiển thị cơ bản (tên hiển thị, avatar, giới thiệu). | Không chứa mật khẩu/token; ứng viên tốt cho Redis cache. |
+| **Contact / Friend Request** | Danh bạ / Lời mời kết bạn | Quan hệ liên hệ giữa người dùng và yêu cầu thiết lập bạn bè. | Core L1: tìm theo email/tên, gửi và chấp nhận lời mời. |
+| **Conversation** | Cuộc trò chuyện / Hội thoại | Không gian trao đổi chứa chuỗi tin nhắn (1-1 hoặc nhóm). | Một nhóm gắn với một hội thoại nhóm tương ứng. |
+| **Group Chat** | Trò chuyện nhóm | Hội thoại gồm nhiều thành viên với vai trò trưởng nhóm. | Core L2: chỉ trưởng nhóm được giải tán; giới hạn số thành viên là `Proposed`. |
+| **Multimedia Message / Attachment** | Tin nhắn đa phương tiện / Tệp đính kèm | Tin nhắn chứa hình ảnh, video hoặc tệp tài liệu. | Core L2 yêu cầu gửi ảnh/tệp và preview ảnh trước khi gửi. |
+| **Preview** | Xem trước | Hiển thị nội dung thu nhỏ của ảnh/tệp trước khi gửi hoặc khi mở xem. | Tránh gửi nhầm tệp và cải thiện UX. |
+| **Presence** | Trạng thái hiện diện | Thông tin tổng hợp về khả năng hoạt động/kết nối của người dùng. | Core L2; phụ thuộc heartbeat/timeout và có thể bị ẩn theo cài đặt riêng tư. |
+| **Online / Offline** | Trực tuyến / Ngoại tuyến | Trạng thái có hoặc không có phiên kết nối hoạt động với máy chủ. | Xem mục 12 để phân biệt với *Presence*. |
+| **Typing Indicator** | Chỉ báo đang soạn tin | Thông báo thời gian thực cho biết người đối diện đang nhập nội dung. | Core L2 (*"User is typing..."*); tự tắt sau khi dừng nhập/timeout. |
+| **Device Drop** | Truyền tệp P2P giữa thiết bị | Ghép nối hai thiết bị, bắt tay qua server rồi truyền tệp trực tiếp ngang hàng. | Thuộc tầng **Extended** (`yumo-cau-hinh-tham-khao.html`). |
+
+---
+
+## 4. Tin nhắn và trạng thái tin nhắn
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Message** | Tin nhắn | Đơn vị nội dung hoặc sự kiện được gửi trong hội thoại. | Cần có định danh duy nhất ngay từ M1. |
+| **Message ID** | Định danh tin nhắn | Mã duy nhất gắn cho mỗi tin nhắn (thường do client tạo kèm server ID nếu cần). | Dùng để tham chiếu, sắp xếp, đồng bộ và chống trùng. |
+| **Idempotency** | Tính lặp an toàn | Tính chất đảm bảo việc gửi lại cùng một yêu cầu không tạo bản ghi trùng lặp. | Đạt được nhờ kiểm tra khóa duy nhất (như `Message ID`) ở Backend/DB. |
+| **Sending / Sent / Delivered / Seen / Failed** | Chuỗi trạng thái tin nhắn | Đang gửi → Đã gửi → Đã nhận → Đã xem (hoặc Lỗi). | Core L1 tối thiểu yêu cầu **Đã gửi** và **Đã xem**. |
+| **ACK (Acknowledgement)** | Xác nhận tiếp nhận kỹ thuật | Tín hiệu xác nhận hệ thống/thiết bị đích đã tiếp nhận (hoặc đã lưu) bản tin thành công. | Khác với *Read Receipt* (xác nhận con người đã mở xem). |
+| **Read Receipt** | Xác nhận đã đọc | Tín hiệu phát sinh khi người nhận mở/xem hội thoại tới vị trí tin nhắn. | Tương ứng trạng thái *Seen*. |
+
+---
+
+## 5. Dữ liệu và lưu trữ
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Central Database** | CSDL trung tâm | Cơ sở dữ liệu phía máy chủ (đề bài gợi ý **MongoDB**). | Quản lý tài khoản, quan hệ, nhóm, metadata và (theo đề bài) Message Logs. |
+| **Message Log** | Nhật ký / Lịch sử tin nhắn | Tập bản ghi tin nhắn bền vững phục vụ tải lại lịch sử hội thoại. | Đề bài nêu dùng MongoDB (NoSQL) cho Message Logs. |
+| **Temporary Message Relay / Queue** | Kho/hàng đợi chuyển tiếp tạm | Nơi giữ tạm bản tin chờ chuyển tới thiết bị chưa nhận, sau đó xóa/đánh dấu xong theo ACK hoặc TTL. | Chỉ dùng nếu nhóm chọn mô hình relay/offline queue ở R4. |
+| **Local Storage** | Lưu trữ cục bộ (khái niệm chung) | Vùng lưu dữ liệu trên thiết bị người dùng (có thể là file, cache trình duyệt, `localStorage`, OPFS...). | Không nhất thiết có cấu trúc truy vấn như CSDL. |
+| **Local Database** | CSDL cục bộ | Hệ quản trị CSDL có cấu trúc chạy ngay trên thiết bị (ví dụ `SQLite`, `SQLite WASM/OPFS`, `IndexedDB`). | Dùng cho định hướng *Local-first* (Extended). |
+| **Persistent Storage** | Lưu trữ bền vững | Dữ liệu được giữ lại qua restart tiến trình/dịch vụ (khác RAM/cache tạm). | MongoDB, ổ đĩa tệp, Local DB; không phải Redis Pub/Sub. |
+| **Cache** | Bộ nhớ đệm | Dữ liệu tạm lưu trên bộ nhớ nhanh (như **Redis**) để giảm độ trễ và tải cho DB chính. | Phải có TTL và quy tắc làm mới/vô hiệu (*invalidation*). |
+| **TTL (Time To Live)** | Thời gian tồn tại | Khoảng thời gian tối đa một mục cache hoặc bản tin tạm được giữ trước khi hết hạn. | Giá trị cụ thể là `Open Question` chốt ở R4. |
+
+---
+
+## 6. Đồng bộ và đa thiết bị
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Local-first** | Ưu tiên cục bộ | Kiến trúc ghi/đọc dữ liệu trên thiết bị trước để phản hồi tức thì, sau đó đồng bộ với server/peer khi có mạng. | Đang cân nhắc phương án **Hybrid với MongoDB** (xem [project-vision.md](./project-vision.md#8-định-hướng-lưu-trữ-dữ-liệu-phân-tích-ở-mức-r1)). |
+| **Offline-first** | Ưu tiên ngoại tuyến | Thiết kế đảm bảo ứng dụng vẫn hoạt động hữu ích khi mất mạng và tự đồng bộ khi có mạng lại. | Chồng lấp gần với *Local-first* nhưng nhấn mạnh khả năng chịu mất mạng. |
+| **Outbox** | Hàng đợi gửi đi cục bộ | Danh sách tin nhắn/tác vụ đã tạo ở client nhưng chưa được server xác nhận. | Hỗ trợ thử lại (*retry*) an toàn khi mạng chập chờn. |
+| **Cursor / Sequence** | Mốc đồng bộ / Số thứ tự | Giá trị đánh dấu vị trí cuối thiết bị đã đồng bộ để chỉ lấy phần phát sinh sau đó. | Giảm băng thông và tránh bỏ sót tin. |
+| **Retry** | Thử lại | Cơ chế gửi/xử lý lại khi gặp lỗi tạm thời (nên kết hợp giới hạn lượt & giãn cách). | Luôn đi kèm `Idempotency` để tránh tạo bản sao. |
+| **Multi-device** | Đa thiết bị | Một tài khoản hoạt động trên nhiều thiết bị cùng lúc và nhận dữ liệu đồng bộ. | Giới hạn 3 thiết bị/tài khoản đang ở trạng thái `Proposed`. |
+| **Device ID** | Định danh thiết bị | Mã duy nhất phân biệt từng thiết bị đã đăng nhập/liên kết với tài khoản. | Cần cho thu hồi phiên và theo dõi trạng thái đồng bộ. |
+| **Synchronization** | Đồng bộ | Quá trình đưa dữ liệu giữa các bản sao (server ↔ các thiết bị) về trạng thái nhất quán. | Khác với *Backup* và *Restore*. |
+| **Backup / Restore** | Sao lưu / Khôi phục | Tạo bản sao đóng gói tại một thời điểm (*Backup*) và nạp lại bản sao đó lên thiết bị mới/sau sự cố (*Restore*). | Trong Yumo: hướng *Drive Backup* (Extended). |
+| **Primary Device** | Thiết bị chính | Thiết bị tin cậy được chọn để xác nhận hoặc chuyển dữ liệu sang thiết bị mới. | Vai trò cụ thể & cơ chế xác nhận chốt ở R4 (`Open Question`). |
+
+---
+
+## 7. Realtime
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Real-time** | Thời gian thực | Sự kiện được truyền và cập nhật gần như tức thì giữa các bên, không cần tải lại trang. | Độ trễ mục tiêu cụ thể sẽ định lượng ở R3 (NFR). |
+| **WebSocket** | Giao thức kết nối hai chiều | Giao thức TCP bền vững cho phép client và server đẩy dữ liệu cho nhau bất cứ lúc nào. | Nền tảng cho chat, presence, typing và signaling. |
+| **Socket.IO** | Thư viện realtime | Thư viện xây trên WebSocket (kèm fallback, room, ack, reconnect). | Được đề bài gợi ý cho Node.js/ExpressJS. |
+| **Redis Pub/Sub** | Cơ chế xuất bản/đăng ký | Kênh truyền thông điệp tức thời giữa nhiều tiến trình qua Redis. | **Không** lưu bền vững cho client offline. |
+| **Redis Adapter** | Bộ chuyển tiếp Redis | Thành phần kết nối thư viện realtime (ví dụ Socket.IO) với Redis Pub/Sub để phát tán sự kiện xuyên Backend instance. | Bắt buộc cho **Level 4** khi chạy nhiều container Backend. |
+
+---
+
+## 8. WebRTC
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **WebRTC** | Truyền thông thời gian thực trên Web | Tập chuẩn cho phép truyền audio, video và dữ liệu trực tiếp giữa trình duyệt/thiết bị. | Core **Level 3** (gọi video 1-1). |
+| **Signaling / Signaling Server** | Báo hiệu / Máy chủ báo hiệu | Quá trình & máy chủ trao đổi metadata (SDP, ICE candidate) để hai bên bắt tay thiết lập phiên WebRTC. | Không mặc nhiên truyền luồng audio/video. |
+| **P2P (Peer-to-Peer)** | Ngang hàng | Hai thiết bị trao đổi media trực tiếp với nhau. | Phù hợp gọi 1-1 và *Device Drop*. |
+| **ICE** | Interactive Connectivity Establishment | Cơ chế thu thập và chọn đường kết nối mạng tối ưu giữa hai peer. | Gồm host, srflx (qua STUN) và relay (qua TURN). |
+| **STUN** | Session Traversal Utilities for NAT | Máy chủ giúp peer biết địa chỉ IP/cổng công khai phía sau NAT. | Nhẹ, không relay lưu lượng media. |
+| **TURN** | Traversal Using Relays around NAT | Máy chủ chuyển tiếp lưu lượng media khi P2P trực tiếp bị chặn bởi NAT/firewall. | Tốn băng thông hơn (ví dụ `coturn` nếu cần). |
+| **SFU** | Selective Forwarding Unit | Máy chủ media nhận luồng từ mỗi người và chuyển tiếp chọn lọc cho những người còn lại. | Xem xét ở **M3** nếu P2P mesh không đủ cho gọi nhóm (LiveKit, mediasoup). |
+
+---
+
+## 9. Hạ tầng và khả năng mở rộng
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Docker / Container / Compose** | Công nghệ container & điều phối | Đóng gói ứng dụng thành image cô lập và khởi chạy nhiều service đồng bộ bằng `docker-compose.yml`. | Yêu cầu bắt buộc của đề bài (1 lệnh khởi chạy). |
+| **Reverse Proxy / Load Balancer** | Proxy ngược / Cân bằng tải | Thành phần đứng trước Backend để nhận request/WebSocket và phân phối tới nhiều instance (đề xuất **Nginx**). | Yêu cầu bắt buộc của **Level 4**. |
+| **Replica / Instance** | Bản chạy / Thực thể dịch vụ | Một tiến trình/container Backend đang phục vụ song song. | Báo cáo L4 cần ảnh log ≥2 container xử lý tin nhắn. |
+| **Horizontal Scaling** | Mở rộng ngang | Tăng năng lực đáp ứng bằng cách chạy thêm nhiều instance thay vì chỉ nâng cấu hình 1 máy. | Trọng tâm học thuật của Đề tài 2. |
+| **Message Queue** | Hàng đợi thông điệp | Hệ thống trung gian xử lý tác vụ bất đồng bộ nặng (ví dụ RabbitMQ, Kafka, BullMQ). | **Optional** trong Level 4 của đề bài. |
+| **High Availability (HA)** | Tính sẵn sàng cao | Khả năng tiếp tục phục vụ khi một thành phần (như 1 Backend instance) gặp lỗi. | Cần lưu ý các điểm lỗi đơn (DB, Redis, 1 node Nginx). |
+
+---
+
+## 10. Bảo mật và quyền riêng tư
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Authentication (AuthN)** | Xác thực | Xác minh danh tính người dùng/thiết bị (là ai). | Core L1: đăng ký/đăng nhập JWT. |
+| **Authorization (AuthZ)** | Phân quyền | Kiểm tra quyền truy cập tài nguyên/hành động (được làm gì). | Luôn kiểm tra ở Backend (ví dụ chỉ trưởng nhóm được giải tán). |
+| **JWT** | JSON Web Token | Token mang thông tin xác thực có chữ ký số. | Không lưu secret ký JWT trong code/Git. |
+| **OAuth 2.0** | Giao thức ủy quyền | Cho phép ứng dụng truy cập tài nguyên bên thứ ba (như Google Drive) theo phạm vi người dùng cấp. | Dùng nếu triển khai Google Login hoặc *Drive Backup*. |
+| **Encryption** | Mã hóa | Chuyển dữ liệu thành dạng không đọc được nếu thiếu khóa hợp lệ (khi truyền: TLS/HTTPS; khi lưu: encryption at rest). | Khác với *E2EE*. |
+| **E2EE** | Mã hóa đầu cuối | Chỉ các thiết bị đầu cuối có khóa giải mã đọc được nội dung; máy chủ trung gian không giải mã được. | Định hướng **Advanced** (*Secret Chat*); ảnh hưởng trực tiếp tới tìm kiếm/AI phía server. |
+| **Passkey / TOTP** | Khóa truy cập / OTP theo thời gian | Các cơ chế xác thực mạnh/2FA tham khảo. | Thuộc tầng **Advanced** (`yumo-cau-hinh-tham-khao.html`). |
+| **Secret** | Thông tin bí mật | Mật khẩu, khóa ký JWT, API key, OAuth client secret. | Tuyệt đối không commit vào Git. |
+
+---
+
+## 11. Kiểm thử và vận hành
+
+| Thuật ngữ | Tên tiếng Việt | Định nghĩa | Ghi chú áp dụng |
+| :--- | :--- | :--- | :--- |
+| **Concurrent Users** | Người dùng đồng thời | Số **tài khoản** khác nhau đang trực tuyến cùng lúc. | Phân biệt với *Concurrent Connections*. |
+| **Concurrent Connections** | Kết nối đồng thời | Tổng số phiên/socket đang mở tới máy chủ (1 user mở 2 tab/thiết bị = 2 kết nối). | Quan trọng khi đo tải WebSocket. |
+| **Load Test / Stress Test** | Kiểm thử tải / Sức chịu đựng | Đo hiệu năng ở mức tải mục tiêu (*Load*) hoặc đẩy vượt ngưỡng để tìm điểm gãy (*Stress*). | Phải ghi kèm cấu hình máy đo. |
+| **Throughput / Latency** | Thông lượng / Độ trễ | Số tác vụ xử lý mỗi giây (*Throughput*) và thời gian phản hồi (*Latency*, thường đo P50/P95/P99). | Ngưỡng mục tiêu định lượng ở R3/R6. |
+| **Health Check** | Kiểm tra sức khỏe dịch vụ | Endpoint/cơ chế kiểm tra container/instance còn sẵn sàng nhận request không. | Hỗ trợ Docker Compose & Nginx failover. |
+| **Monitoring / Logging** | Giám sát / Ghi nhật ký | Theo dõi chỉ số vận hành và ghi nhận sự kiện/lỗi (không log nội dung riêng tư/secret). | Phục vụ chẩn đoán lỗi và minh chứng Level 4. |
+
+---
+
+## 12. Phân biệt các khái niệm dễ nhầm lẫn
+
+| Cặp / Nhóm khái niệm | Điểm khác biệt cốt lõi |
+| :--- | :--- |
+| **Message ID** vs **Idempotency** | *Message ID* là **công cụ định danh**; *Idempotency* là **tính chất hành vi** (gửi lặp không tạo bản sao) đạt được bằng cách kiểm tra khóa đó. |
+| **Sent** vs **Delivered** vs **Seen** | *Sent*: đã gửi lên hệ thống; *Delivered*: đã đến thiết bị nhận; *Seen*: người nhận đã mở/xem. |
+| **ACK** vs **Read Receipt** | *ACK* là xác nhận **kỹ thuật** (máy đã nhận/lưu); *Read Receipt* là xác nhận **hành vi người dùng** (người đã đọc). |
+| **Online/Offline** vs **Presence** | *Online/Offline* là trạng thái kết nối mạng; *Presence* là thông tin hiển thị tổng hợp (có thể kèm "vừa truy cập", "đang soạn tin", hoặc bị ẩn theo quyền riêng tư). |
+| **Local-first** vs **Offline-first** | *Offline-first* nhấn mạnh dùng được khi mất mạng; *Local-first* còn nhấn mạnh quyền sở hữu/truy cập tức thì từ bản sao cục bộ và cộng tác/đồng bộ đa thiết bị. |
+| **Local Storage** vs **Local Database** | *Local Storage* là khái niệm chung (gồm cả `localStorage`, file, cache); *Local Database* là CSDL có cấu trúc & truy vấn (`SQLite`, `IndexedDB`). |
+| **Message Log** vs **Temporary Message Relay** | *Message Log* là lịch sử **lâu dài** (theo đề bài: MongoDB); *Temporary Relay* chỉ giữ bản tin **tạm thời** cho đến khi thiết bị nhận xong hoặc hết TTL. |
+| **Backup** vs **Restore** vs **Synchronization** | *Backup*: chụp/đóng gói bản sao; *Restore*: nạp lại bản sao đó; *Synchronization*: giữ nhiều bản sao đang hoạt động nhất quán liên tục. |
+| **Cache** vs **Persistent Storage** | *Cache* tối ưu tốc độ đọc và **có thể mất/xây lại được**; *Persistent Storage* là nơi lưu bền vững dữ liệu gốc. |
+| **Authentication** vs **Authorization** | *Authentication*: xác minh bạn là **ai**; *Authorization*: kiểm tra bạn **được phép làm gì**. |
+| **Encryption** vs **E2EE** | *Encryption* (như HTTPS/TLS) bảo vệ dữ liệu trên đường truyền tới server (server vẫn đọc được); *E2EE* chỉ cho phép đầu cuối giải mã (server không đọc được). |
+| **WebSocket** vs **WebRTC** | *WebSocket* là kênh client–server TCP cho sự kiện/tin nhắn/signaling; *WebRTC* là giao thức ngang hàng (ưu tiên UDP) cho audio/video/tệp P2P. |
+| **Signaling** vs **STUN** vs **TURN** vs **P2P** vs **SFU** | *Signaling* giúp bắt tay; *STUN* tìm địa chỉ công khai; *TURN* relay khi bị chặn NAT; *P2P* nối thẳng 2 đầu; *SFU* chuyển tiếp media cho nhiều người. |
+| **Concurrent Users** vs **Concurrent Connections** | 1 *User* mở nhiều tab/thiết bị tạo ra nhiều *Connections*; luôn tách rõ hai số này khi báo cáo tải. |
+
+---
+
+## 13. Quy ước đặt tên trong tài liệu & mã nguồn
+- Viết hoa mã module thống nhất: `AUTH`, `USER`, `CONTACT`, `CONV`, `MSG`, `GROUP`, `MEDIA`, `RTC`, `SEARCH`, `CALL`, `PRIVACY` (tiền tố ID chức năng: `PRIV-`), `ADMIN`, `AI`, `SETTINGS`, `DEVICE`, `NOTI`, `INFRA`.
+- Phân biệt rõ **User** ≠ **Device**, **Conversation** ≠ **Group**, **Redis Pub/Sub** ≠ **Message Queue / DB**.
+
+---
+
+## 14. Lịch sử phiên bản
+
+| Phiên bản | Ngày | Tác giả | Tóm tắt thay đổi |
+| :--- | :--- | :--- | :--- |
+| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — cần họp chốt)* | Hợp nhất đầy đủ 10 nhóm thuật ngữ theo chuẩn 4 cột (`Thuật ngữ · Tên tiếng Việt · Định nghĩa · Ghi chú áp dụng`); bổ sung bảng phân biệt 14 cặp/nhóm khái niệm dễ nhầm; tách rõ định nghĩa kỹ thuật chung khỏi giả định thiết kế riêng. |
+| `1.1.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài)* | Chuẩn hóa thuật ngữ bám sát đề bài gốc, gỡ gắn cứng số liệu chưa xác minh. |
+| `1.0.0` | `2026-12-27` | Nguyễn Văn Tài | Bảng thuật ngữ ban đầu (commit `aec8f36`). |

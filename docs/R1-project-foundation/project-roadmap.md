@@ -1,394 +1,182 @@
-# Yumo — Project Roadmap
+# Yumo — Project Roadmap (Lộ trình phát triển)
 
-> **Phiên bản:** 1.0  
-> **Ngày cập nhật:** 27/12/2026  
-> **Trạng thái:** Lộ trình phát triển đề xuất để nhóm xem xét  
-> **Loại tài liệu:** Product Roadmap  
-> **Tài liệu liên quan:** [project-vision.md](project-vision.md), [project-scope.md](project-scope.md), [feature-catalog.md](feature-catalog.md), [glossary.md](glossary.md)
+| Thuộc tính | Giá trị |
+| :--- | :--- |
+| Mã tài liệu | `R1-ROAD-01` |
+| Trạng thái | `Draft` *(Trần Ngọc Tấn sửa dựa trên bản gốc của Nguyễn Văn Tài — cần họp nhóm chốt)* |
+| Phiên bản | `1.2.0` |
+| Ngày tạo | `2026-12-27` |
+| Owner | Chung *(Trần Ngọc Tấn & Nguyễn Văn Tài)* |
+| Reviewer | Chung *(kiểm chéo theo [governance.md](../R0-foundation/governance.md))* |
+| Nguồn tham chiếu | [`Do an cuoi ky Full-Stack.docx`](../../rubric/Do%20an%20cuoi%20ky%20Full-Stack.docx), [team-info.md](../R0-foundation/team-info.md), [governance.md](../R0-foundation/governance.md), [yumo-research-3w.html](../references/yumo-research-3w.html), [yumo-cau-hinh-tham-khao.html](../references/yumo-cau-hinh-tham-khao.html), [feature-catalog.md](./feature-catalog.md), [project-scope.md](./project-scope.md) |
 
 ---
 
 ## 1. Mục đích
 
-Roadmap chia quá trình xây dựng Yumo thành 4 cấp độ tăng dần về độ phức tạp, từ nền tảng chat 1-1 đến hệ thống có khả năng mở rộng và chịu tải.
-
-Đây là lộ trình phát triển sản phẩm, **không phải lịch thời gian hoặc bảng phân công nhân sự**. Nhóm sẽ xác định thời lượng, thứ tự công việc chi tiết và người phụ trách sau khi thống nhất tài liệu.
-
-## 2. Tổng quan 4 cấp độ
-
-| Cấp độ | Tên | Mục tiêu chính | Kết quả mong đợi |
-|---|---|---|---|
-| 1 | Nền tảng Chat cơ bản | Thiết lập kết nối thời gian thực 1-1 | Có thể đăng ký/đăng nhập, kết bạn và chat văn bản 1-1, lưu và mở lại lịch sử trên thiết bị. |
-| 2 | Nhóm & Đa phương tiện | Mở rộng tương tác người dùng | Có group chat, gửi ảnh/file, Presence và Typing Indicator. |
-| 3 | Gọi điện Audio/Video — WebRTC | Tích hợp truyền tải stream media | Có signaling và gọi thoại/video 1-1; phát triển tiếp phòng thoại nhóm. |
-| 4 | Tối ưu hiệu năng & Chịu tải | Hỗ trợ nhiều Backend instance và kiểm thử tải | Có Docker Compose, Nginx Load Balancing, Redis Adapter/Pub/Sub, cache và kiểm thử mục tiêu 1.000 người online. |
+Tài liệu này quản lý **trình tự phát triển sản phẩm**, **điều kiện chuyển tiếp (Quality Gate)**, **chỉ tiêu cần định lượng**, **điểm cần PoC**, **phương án giảm phạm vi** và **mốc thời gian hành chính**. Không thay thế Sprint Plan chi tiết của giai đoạn R7.
 
 ---
 
-## 3. Nguyên tắc xuyên suốt cả 4 cấp độ
+## 2. Phân biệt và ánh xạ 3 hệ thống phân loại
 
-Một số yêu cầu không nên đợi tới cấp độ cuối mới nghĩ đến:
+Yumo dùng đồng thời 3 trục phân loại để tránh nhầm lẫn giữa yêu cầu môn học và tầm nhìn sản phẩm:
 
-1. **Phân tách Central Database và Local Database từ đầu.** Central Database quản lý tài khoản và metadata; lịch sử tin nhắn được lưu lâu dài trên thiết bị.
-2. **Định danh tin nhắn duy nhất ngay từ Cấp độ 1.** Mỗi tin nhắn nên có ID để sau này hỗ trợ retry, đồng bộ và chống trùng.
-3. **Định nghĩa trạng thái tin nhắn rõ ràng.** Phân biệt Sent, Delivered và Read/Seen.
-4. **Thiết kế quyền truy cập ở Backend.** Không dựa riêng vào việc ẩn/hiện nút trên giao diện.
-5. **Tách cấu hình môi trường và secret.** Không commit mật khẩu, JWT secret, token Google hoặc thông tin nhạy cảm lên GitLab.
-6. **Ghi log có kiểm soát.** Có log lỗi và sự kiện cần thiết, tránh ghi nội dung riêng tư của tin nhắn.
-7. **Bảo mật và kiểm thử liên tục.** Không đợi Cấp độ 4 mới kiểm tra bảo mật hoặc khả năng phục hồi.
-8. **Không coi Redis Pub/Sub là kho tin nhắn offline.** Pub/Sub hỗ trợ phát tán sự kiện giữa các Backend instance; tin nhắn chờ nhận cần lưu tạm bền vững ở một nơi khác.
+- **Trục A — Cấp độ chức năng môn học (`Do an cuoi ky Full-Stack.docx`):** `Level 1` · `Level 2` · `Level 3` · `Level 4`.
+- **Trục B — Tầng phạm vi sản phẩm (`yumo-cau-hinh-tham-khao.html`):** `Core` · `Extended` · `Advanced` · `Experimental`.
+- **Trục C — Mốc phát triển sản phẩm (`yumo-research-3w.html`):** `M1` (MVP môn học) · `M2` (Bản Fullstack hoàn thiện) · `M3` (Bản mở rộng tốt nghiệp) · `M4` (Hướng nghiên cứu tương lai).
 
-## 4. Cấp độ 1 — Nền tảng Chat cơ bản
-
-> **Mục tiêu:** Thiết lập kết nối thời gian thực 1-1.
-
-### 4.1. Authentication — Đăng ký và đăng nhập
-
-- Đăng ký tài khoản.
-- Đăng nhập.
-- Xác thực bằng JWT.
-- Đăng xuất và kiểm tra phiên đăng nhập.
-- Backend xác thực JWT trên các API/chức năng được bảo vệ.
-
-**Đầu ra:** Người dùng có thể tạo tài khoản, đăng nhập và truy cập các chức năng yêu cầu xác thực.
-
-### 4.2. Danh bạ và kết bạn
-
-- Tìm kiếm người dùng qua email hoặc tên.
-- Gửi lời mời kết bạn.
-- Chấp nhận hoặc từ chối lời mời.
-- Hiển thị danh sách bạn bè.
-
-**Đầu ra:** Hai tài khoản có thể thiết lập quan hệ bạn bè và bắt đầu hội thoại riêng theo quyền đã định nghĩa.
-
-### 4.3. Chat 1-1 (Private Chat)
-
-- Gửi/nhận tin nhắn văn bản tức thời (Real-time), không cần reload trang.
-- Lưu lịch sử chat vào Database và tải lại khi mở hội thoại.
-- Hiển thị trạng thái tin nhắn như Đã gửi và Đã xem; thiết kế nên phân biệt thêm trạng thái Đã nhận.
-- Mỗi tin nhắn có ID duy nhất.
-- Có xử lý lỗi gửi và hiển thị trạng thái gửi phù hợp.
-
-**Làm rõ về Database:** yêu cầu “lưu lịch sử chat vào CSDL” trong Roadmap được triển khai theo định hướng Local-first đã thống nhất: lịch sử lưu lâu dài vào **Local Database trên thiết bị người dùng**. Central Database không lưu lâu dài nội dung chat. Backend có thể giữ bản tin đã mã hóa trong kho/hàng đợi tạm thời nếu người nhận chưa online.
-
-### 4.4. Hạ tầng tối thiểu và cấu trúc code
-
-- Tạo repository trên GitLab của Khoa.
-- Tổ chức rõ thư mục Frontend/Client và Backend/Server.
-- Có Central Database để lưu tài khoản và metadata cơ bản.
-- Có Local Database để lưu lịch sử chat.
-- Có cấu trúc API và kết nối thời gian thực.
-- Chạy được môi trường phát triển theo hướng dẫn thống nhất.
-
-### 4.5. Điều kiện hoàn thành Cấp độ 1
-
-- Người dùng A và B đăng ký/đăng nhập thành công.
-- A tìm B bằng email/tên và gửi lời mời kết bạn.
-- B chấp nhận lời mời.
-- A và B nhắn tin hai chiều theo thời gian thực, không cần reload.
-- Sau khi đóng/mở lại hội thoại, lịch sử đã lưu trên thiết bị vẫn hiển thị.
-- Trạng thái tin nhắn được thể hiện theo định nghĩa thống nhất.
-- Backend từ chối request không hợp lệ/không có JWT phù hợp.
+| Mốc phát triển (Trục C) | Cấp độ môn học (Trục A) | Tầng sản phẩm (Trục B) | Mức ưu tiên v1.0 |
+| :--- | :--- | :--- | :--- |
+| **M1 — MVP môn học** | Level 1 + Level 2 | `Core` (phần nền) | `Must` *(lõi)* |
+| **M2 — Bản Fullstack hoàn thiện** | Level 3 + Level 4 *(+ tối ưu Rubric)* | `Core` (đầy đủ) | `Must` / `Should` |
+| **M3 — Bản mở rộng tốt nghiệp** | Vượt khung đề bài môn học | `Extended` + `Advanced` | `Should` / `Could` |
+| **M4 — Hướng nghiên cứu tương lai** | Ngoài khung đề bài môn học | `Experimental` | `Could` / `Won't` |
 
 ---
 
-## 5. Cấp độ 2 — Nhóm & Đa phương tiện
+## 3. Chi tiết từng mốc phát triển
 
-> **Mục tiêu:** Mở rộng tương tác người dùng.
+### 3.1. M1 — MVP môn học (Core Level 1–2)
+| Hạng mục | Nội dung |
+| :--- | :--- |
+| **Mục tiêu** | Dựng luồng giao tiếp real-time đầy đủ từ xác thực, kết bạn, chat 1-1/nhóm đến gửi ảnh/file và hiện diện. |
+| **Giá trị đạt được** | Đạt tối thiểu **30% tiêu chí Chức năng** và nền tảng để mở rộng WebRTC/Scaling. |
+| **Chức năng chính** | `AUTH-01..04`, `USER-01..02`, `CONTACT-01..04`, `CONV-01..05`, `MSG-01..06`, `MSG-09`, `GROUP-01..05`, `MEDIA-01..03`, `MEDIA-07`, `RTC-01..05`, `PRIV-01`, `PRIV-03`, `PRIV-05`, `INFRA-01`. |
+| **Module liên quan** | `AUTH`, `USER`, `CONTACT`, `CONV`, `MSG`, `GROUP`, `MEDIA`, `RTC`, `PRIVACY`, `INFRA`. |
+| **Phụ thuộc** | Hoàn tất thiết kế schema/API (R4), giao diện cơ bản (R5) và PoC Auth/Realtime (R6). |
+| **Điều kiện bắt đầu** | R7 khóa phạm vi; khung repo và môi trường dev chạy được. |
+| **Điều kiện hoàn thành** | Đăng ký/đăng nhập JWT hoạt động; kết bạn & chat 1-1/nhóm không reload; tải lại lịch sử được; gửi & preview ảnh/file; Presence & Typing chính xác; Backend chặn request thiếu quyền. |
+| **Minh chứng dự kiến** | Test luồng end-to-end 2 tài khoản, ảnh giao diện, log API/DB, kiểm tra quyền nhóm (chỉ trưởng nhóm giải tán). |
+| **Rủi ro chính** | Thiết kế mô hình dữ liệu tin nhắn sai gây khó đồng bộ ở M2–M3; lưu file chưa kiểm soát dung lượng/bảo mật. |
+| **Có thể trì hoãn** | `NOTI-01..02` nâng cao, `USER-03..04`, `CONTACT-05..06` (dời sang M2). |
 
-### 5.1. Group Chat
+### 3.2. M2 — Bản Fullstack hoàn thiện (Core Level 3–4 + Rubric)
+| Hạng mục | Nội dung |
+| :--- | :--- |
+| **Mục tiêu** | Hoàn thiện WebRTC 1-1, kiến trúc mở rộng ngang với Redis/Nginx/Docker Compose và toàn bộ deliverables nộp môn học. |
+| **Giá trị đạt được** | Phủ đủ **20 tiêu chí bảng đánh giá** và sẵn sàng demo nghiệm thu. |
+| **Chức năng chính** | `CALL-01..02`, `CALL-04..07`, `NOTI-04`, `RTC-06..07`, `MSG-12` (Markdown), `INFRA-02..04`, `INFRA-06`; *(tùy tiến độ: `INFRA-05` Queue optional, `INFRA-07` CI/backup, `SEARCH-02..05`, `CALL-03`, `SETTINGS-01/03/04`)*. |
+| **Module liên quan** | `CALL`, `RTC`, `MSG`, `INFRA`, `NOTI`, `SEARCH`, `SETTINGS`, `PRIVACY`. |
+| **Phụ thuộc** | M1 ổn định; PoC-1 (WebSocket + Redis Adapter) và PoC-2 (Auth) đạt. |
+| **Điều kiện bắt đầu** | Đạt **Gate 2 → 3** (mục 6). |
+| **Điều kiện hoàn thành** | Gọi video 1-1 hoạt động (mic/cam/kết thúc/ringing); `docker-compose up` chạy trơn tru 1 lệnh; **log chứng minh ≥2 Backend container xử lý tin nhắn**; Redis cache hoạt động; đủ Báo cáo, Video, `readme.txt`, `Nhom_X.xlsx`. |
+| **Minh chứng dự kiến** | Ảnh chụp log ≥2 container, kết quả test tải cơ bản kèm cấu hình máy, video demo HD, kiểm tra chạy lại trên máy sạch. |
+| **Rủi ro chính** | WebRTC lỗi qua NAT/firewall; Nginx chưa cấu hình WebSocket upgrade đúng; container nặng hoặc thiếu biến môi trường mẫu. |
+| **Có thể trì hoãn** | `INFRA-05` (Message Queue optional), `MEDIA-08` (nén/chuyển mã nền), `ADMIN-04`, `AUTH-07` (Google Login). |
 
-- Tạo nhóm chat.
-- Thêm thành viên.
-- Xóa thành viên theo quyền.
-- Rời nhóm.
-- Giải tán nhóm chỉ bởi trưởng nhóm.
-- Hiển thị thông tin và danh sách thành viên.
-- Giới hạn tối đa 20 thành viên, tính cả trưởng nhóm.
-- Nhắn tin văn bản trong nhóm.
+### 3.3. M3 — Bản mở rộng tốt nghiệp (`Extended` + `Advanced`)
+| Hạng mục | Nội dung |
+| :--- | :--- |
+| **Mục tiêu** | Tạo khác biệt kỹ thuật sâu cho đồ án tốt nghiệp: trải nghiệm *Local-first*, đồng bộ đa thiết bị, *Drive Backup*, *Device Drop* và tính năng nâng cao được duyệt. |
+| **Giá trị đạt được** | Hoàn thiện định hướng sản phẩm và giá trị nghiên cứu phân tán/bảo mật của Yumo. |
+| **Chức năng chính** | `INFRA-08` (*Local-first DB*), `MSG-07..08`, `DEVICE-01..09`, `MEDIA-05..06`, `MEDIA-10` (*Device Drop*), `PRIV-07` (*E2EE*), `CALL-08..09` (gọi nhóm), `MEDIA-04` (video), `SETTINGS-02/05`, `NOTI-05..06`, `ADMIN-01..03`. |
+| **Module liên quan** | `INFRA`, `DEVICE`, `MEDIA`, `MSG`, `PRIVACY`, `CALL`, `SETTINGS`, `NOTI`, `ADMIN`. |
+| **Phụ thuộc** | M2 hoàn thành và ổn định; ADR riêng cho *Local-first*, *E2EE* và kiến trúc gọi nhóm. |
+| **Điều kiện bắt đầu** | Đã nộp đồ án môn học hoặc được nhóm mở phạm vi chính thức. |
+| **Điều kiện hoàn thành** | PoC thực tế đạt cho *Local-first*, *Drive Backup*, *Device Drop*, và (nếu chọn) SFU gọi nhóm. |
+| **Minh chứng dự kiến** | Kịch bản offline/reconnect, đồng bộ đa thiết bị, sao lưu/khôi phục Drive, truyền tệp P2P, đo tải gọi nhóm thực tế. |
+| **Rủi ro chính** | Giới hạn dung lượng/xóa kho OPFS của trình duyệt; độ phức tạp E2EE & tìm kiếm cục bộ; chi phí vận hành TURN/SFU. |
+| **Có thể trì hoãn** | `CALL-09` (video nhóm quy mô lớn), `PRIV-07` (E2EE toàn diện), bản Desktop Tauri. |
 
-**Quy tắc:** Không cho phép thêm thành viên thứ 21. Quyền trưởng nhóm/quản trị viên phải được kiểm tra ở Backend.
-
-### 5.2. Multimedia Messaging
-
-- Gửi hình ảnh trong khung chat.
-- Preview hình ảnh trước khi gửi.
-- Gửi file đính kèm.
-- Mở/tải tệp theo quyền truy cập.
-- Bổ sung hỗ trợ video theo phạm vi MEDIA và khả năng hạ tầng.
-- Lưu media trên thiết bị người dùng.
-- Cho phép người dùng chọn kết nối Google Drive để sao lưu dữ liệu/media của mình.
-
-**Làm rõ về truyền media:** Google Drive của người gửi không tự động cấp quyền cho người nhận xem file. Nhóm phải thiết kế cơ chế delivery riêng, chẳng hạn truyền trực tiếp hoặc lưu trung gian có thời hạn. Việc backup cá nhân lên Drive và việc gửi media cho người nhận là hai luồng khác nhau.
-
-### 5.3. Presence System
-
-- Hiển thị trạng thái Online/Offline của bạn bè theo thời gian thực.
-- Hiển thị “User is typing...” khi người dùng đang soạn tin.
-- Cập nhật trạng thái khi người dùng kết nối/ngắt kết nối.
-- Có quy tắc timeout/heartbeat phù hợp để tránh trạng thái online sai khi thiết bị mất mạng đột ngột.
-
-### 5.4. Thông báo cơ bản
-
-- Thông báo tin nhắn mới.
-- Thông báo lời mời kết bạn và sự kiện nhóm.
-- Thiết kế cấu trúc để sau đó bổ sung thông báo cuộc gọi và lời mời phòng thoại.
-
-### 5.5. Điều kiện hoàn thành Cấp độ 2
-
-- Người dùng có thể tạo nhóm và quản lý thành viên theo quyền.
-- Hệ thống từ chối thêm thành viên vượt giới hạn 20.
-- Thành viên gửi/nhận tin nhắn trong nhóm.
-- Có thể gửi ảnh, xem trước ảnh và gửi file.
-- Presence Online/Offline được cập nhật theo thời gian thực.
-- Typing Indicator hiển thị khi người dùng nhập và tự biến mất khi dừng/timeout.
-- Media được lưu cục bộ và có luồng sao lưu Google Drive theo thiết kế nếu phần tích hợp đã được triển khai.
-
----
-
-## 6. Cấp độ 3 — Gọi điện Audio/Video bằng WebRTC
-
-> **Mục tiêu:** Tích hợp truyền tải stream media.
-
-### 6.1. Signaling Server
-
-- Xây dựng cơ chế bắt tay (handshake) để hai trình duyệt/thiết bị trao đổi thông tin kết nối.
-- Trao đổi signaling message cần thiết để thiết lập WebRTC session.
-- Xử lý trạng thái cuộc gọi: gọi đi, đang đổ chuông, đã chấp nhận, từ chối, kết thúc hoặc lỗi.
-- Kiểm tra quyền gọi và người nhận trước khi phát signaling.
-
-**Lưu ý:** Signaling Server điều phối thông tin thiết lập kết nối; nó không mặc nhiên là thành phần truyền luồng âm thanh/video.
-
-### 6.2. Gọi video 1-1 (Peer-to-Peer)
-
-- Gọi video giữa hai người dùng.
-- Hỗ trợ gọi thoại 1-1.
-- Bật/tắt micro.
-- Bật/tắt camera.
-- Kết thúc cuộc gọi.
-- Hiển thị popup/giao diện khi có cuộc gọi đến (Ringing popup).
-- Xử lý người nhận từ chối, không trả lời hoặc mất kết nối.
-
-### 6.3. Mở rộng phòng thoại nhóm
-
-Sau khi gọi 1-1 hoạt động ổn định, tiếp tục triển khai phần CALL đã được xếp Must Have:
-
-- Tạo/tham gia phòng thoại nhóm.
-- Hiển thị thành viên trong phòng.
-- Nút kêu gọi/thông báo các thành viên tham gia.
-- Cho phép người dùng tự quyết định chấp nhận tham gia.
-- Áp dụng giới hạn nhóm tối đa 20 thành viên.
-
-### 6.4. Mở rộng video nhóm
-
-- Phát triển gọi video nhóm trong phạm vi sản phẩm.
-- Nhóm có tối đa 20 thành viên, nhưng số người thực sự gửi/nhận media đồng thời cần được xác định bằng kiểm thử.
-- Có thể cần một kiến trúc media server/relay phù hợp nếu Peer-to-Peer mesh không đáp ứng được hiệu năng. Công nghệ cụ thể chưa được chốt trong v1.0.
-
-### 6.5. Điều kiện hoàn thành Cấp độ 3
-
-- Hai người dùng có thể thiết lập signaling và gọi video 1-1.
-- Có thể bật/tắt micro, camera và kết thúc cuộc gọi.
-- Người nhận thấy giao diện cuộc gọi đến và có thể chấp nhận/từ chối.
-- Cuộc gọi được xử lý khi người nhận không trả lời hoặc mất kết nối.
-- Phòng thoại nhóm được triển khai theo phạm vi đã chốt; có lời mời/kêu gọi thành viên.
-- Gọi video nhóm được kiểm thử trong giới hạn media mà môi trường đồ án đáp ứng.
+### 3.4. M4 — Hướng nghiên cứu tương lai (`Experimental`)
+| Hạng mục | Nội dung |
+| :--- | :--- |
+| **Mục tiêu** | Khảo sát mở rộng dài hạn không ảnh hưởng tiến độ chính. |
+| **Giá trị đạt được** | Đánh giá khả thi các tính năng thông minh và mở rộng hệ sinh thái. |
+| **Chức năng chính** | `AI-01` (AI Local), `AI-02` (Plugin), `AI-03` (Automation), `AI-04` (Mini Apps), cùng các mục `Won't` như `GROUP-08` (Community), `CALL-10` (ghi hình/chia sẻ màn hình). |
+| **Module liên quan** | `AI`, `GROUP`, `CALL`, `SETTINGS`, `ADMIN`. |
+| **Phụ thuộc** | M3 ổn định và có câu hỏi nghiên cứu rõ ràng, đánh giá quyền riêng tư/giấy phép. |
+| **Điều kiện bắt đầu** | Nhóm thống nhất đề tài con qua Issue/ADR. |
+| **Điều kiện hoàn thành** | Báo cáo khả thi hoặc prototype thử nghiệm độc lập. |
+| **Minh chứng dự kiến** | Tài liệu đánh giá tính khả thi, giới hạn và bảo mật. |
+| **Rủi ro chính** | Phân tán nguồn lực, rủi ro quyền riêng tư khi gửi nội dung hội thoại cho mô hình AI. |
+| **Có thể trì hoãn** | Toàn bộ M4 có thể trì hoãn không ảnh hưởng kết quả môn học. |
 
 ---
 
-## 7. Cấp độ 4 — Tối ưu hiệu năng & Chịu tải (High Performance & Scalability)
+## 4. Nguyên tắc xuyên suốt 4 cấp độ
 
-> **Mục tiêu:** Đảm bảo hệ thống có thể mở rộng và tiếp tục phục vụ khi có nhiều kết nối hoặc một Backend instance gặp sự cố. Mục tiêu kiểm thử là 1.000 người dùng online đồng thời.
-
-### 7.1. Scaling WebSocket với Redis Adapter
-
-**Vấn đề:** Khi chạy nhiều Backend instance để chịu tải, User A có thể kết nối tới Server 1 trong khi User B kết nối tới Server 2. Nếu các instance không có cơ chế chia sẻ sự kiện, tin nhắn hoặc sự kiện realtime có thể không đến đúng người nhận.
-
-**Hướng giải quyết:**
-
-- Sử dụng Redis Pub/Sub và adapter phù hợp với thư viện WebSocket/realtime đã chọn.
-- Nếu sử dụng Socket.IO, đánh giá Socket.IO Redis Adapter.
-- Đảm bảo sự kiện giữa các Backend instance được phát tán tới đúng room/user/device.
-- Không giữ trạng thái cần dùng chung chỉ trong bộ nhớ riêng của một Backend instance.
-
-**Phân biệt quan trọng:** Redis Pub/Sub/Adapter chủ yếu hỗ trợ phát tán sự kiện giữa các instance; nó không phải kho lưu tin nhắn offline bền vững. Tin nhắn chờ thiết bị offline phải được lưu trong durable store/queue riêng, có TTL và ACK.
-
-### 7.2. Load Balancing với Nginx
-
-- Sử dụng Nginx trong Docker làm Reverse Proxy.
-- Phân phối HTTP request tới các Backend container/instance.
-- Cấu hình hỗ trợ WebSocket upgrade/connection.
-- Kiểm tra tình trạng Backend và ngừng điều phối request mới tới instance lỗi theo cấu hình phù hợp.
-- Có thể chạy nhiều Backend instance song song.
-
-### 7.3. Caching với Redis
-
-- Sử dụng Redis cache cho dữ liệu truy xuất thường xuyên, ví dụ User Profile hoặc danh sách bạn bè.
-- Xác định TTL và quy tắc invalidation khi dữ liệu thay đổi.
-- Không sử dụng cache như nguồn dữ liệu bền vững duy nhất.
-- Tách mục đích cache khỏi Pub/Sub và khỏi durable message delivery.
-
-### 7.4. Message Queue nâng cao — Optional
-
-Có thể sử dụng RabbitMQ hoặc Kafka cho các tác vụ bất đồng bộ nặng, ví dụ:
-
-- Nén/chuyển mã hình ảnh hoặc video.
-- Xử lý log hoặc tác vụ hậu xử lý.
-- Tác vụ nền không cần chặn phản hồi API chính.
-
-Phần này là nâng cao/Optional trong roadmap nếu đủ thời gian và nguồn lực.
-
-**Không nhầm lẫn:** Cơ chế lưu tạm tin nhắn offline là yêu cầu sản phẩm cốt lõi, không phải phần Optional. Nhóm phải có một giải pháp lưu bền vững cho tin nhắn chờ nhận. RabbitMQ/Kafka có thể là một lựa chọn công nghệ, nhưng không bắt buộc phải dùng hai công nghệ này nếu một phương án khác đáp ứng yêu cầu.
-
-### 7.5. Docker và Docker Compose
-
-File `docker-compose.yml` cần định nghĩa các service chính theo định hướng hiện tại:
-
-- Frontend.
-- Backend (có thể chạy nhiều instance/replicas).
-- MongoDB.
-- Redis.
-- Nginx.
-
-Các dịch vụ Optional như RabbitMQ/Kafka hoặc Monitoring stack được bổ sung nếu nhóm lựa chọn.
-
-**Yêu cầu:** Có thể khởi chạy các thành phần chính bằng một lệnh, ví dụ:
-
-```bash
-docker compose up -d --build
-```
-
-Cần có cấu hình volume cho dữ liệu cần lưu bền vững, biến môi trường, health check, cấu hình Nginx và hướng dẫn scale Backend phù hợp với môi trường chạy.
-
-### 7.6. Kiểm thử tải và chịu lỗi
-
-Các kịch bản tối thiểu:
-
-1. 1.000 tài khoản online, mỗi tài khoản một thiết bị.
-2. 1.000 tài khoản online với tối đa 3 thiết bị/tài khoản (xấp xỉ 3.000 kết nối thiết bị).
-3. Nhiều nhóm hoạt động đồng thời, mỗi nhóm tối đa 20 thành viên.
-4. Nhắn tin khi các tài khoản kết nối tới các Backend instance khác nhau.
-5. Dừng một Backend instance khi hệ thống đang hoạt động và quan sát khả năng chuyển tiếp.
-6. Thiết bị offline kết nối lại và nhận tin nhắn chờ còn hạn.
-7. Quan sát CPU, RAM, network, request rate, WebSocket connections, error rate và queue depth/age.
-
-### 7.7. Điều kiện hoàn thành Cấp độ 4
-
-- Các thành phần chính chạy được bằng Docker Compose.
-- Nginx phân phối request tới nhiều Backend instance.
-- WebSocket event hoạt động xuyên nhiều Backend instance nhờ Redis Adapter/Pub/Sub.
-- Cache hoạt động theo TTL/invalidation đã thiết kế.
-- Hệ thống vẫn tiếp tục nhận request mới khi một Backend instance bị dừng, trong phạm vi kiểm thử.
-- Tin nhắn offline được giữ trong durable temporary store/queue và đồng bộ lại theo ACK/TTL.
-- Có monitoring/log phục vụ kiểm tra.
-- Có báo cáo tải cho mục tiêu 1.000 người dùng online đồng thời, nêu rõ cấu hình, số kết nối thực tế, kịch bản và giới hạn.
+1. **Thiết kế khóa định danh ngay từ M1:** mỗi tin nhắn có `Message ID` duy nhất để hỗ trợ retry, chống trùng và đồng bộ về sau.
+2. **Phân tách vai trò dữ liệu rõ ràng:** xác định ranh giới giữa MongoDB (CSDL chính / Message Logs), Redis (cache & Pub/Sub), và (khi mở rộng) Local DB.
+3. **Không coi Redis Pub/Sub là kho lưu bền vững:** Pub/Sub chỉ phát tán sự kiện giữa Backend instance.
+4. **Kiểm tra quyền ở Backend:** không chỉ dựa vào ẩn/hiện nút trên giao diện.
+5. **Tách cấu hình môi trường và secret:** dùng `.env.example` an toàn; không commit khóa/token.
+6. **Ghi log có kiểm soát:** không ghi mật khẩu, token hoặc nội dung tin nhắn riêng tư.
+7. **Kiểm thử & bảo mật liên tục:** không dồn toàn bộ sang cuối kỳ.
 
 ---
 
-## 8. Sản phẩm bàn giao (Deliverables)
+## 5. Ma trận liên kết Module × Level (Môn học)
 
-### 8.1. Source Code
-
-- Lưu source code trên GitLab của Khoa.
-- Tách cấu trúc thư mục rõ ràng, tối thiểu có các thành phần như client, server, nginx và tài liệu.
-
-Ví dụ cấu trúc:
-
-```text
-Yumo/
-├── client/                 # Frontend
-├── server/                 # Backend API / WebSocket / signaling
-├── nginx/                  # Reverse proxy / Load Balancer config
-├── docker/                 # Dockerfile và cấu hình bổ sung
-├── docs/                   # 5 tài liệu dự án và tài liệu kỹ thuật
-├── docker-compose.yml
-└── README.md
-```
-
-### 8.2. Docker Configuration
-
-`docker-compose.yml` định nghĩa tối thiểu:
-
-- Backend.
-- Frontend.
-- MongoDB.
-- Redis.
-- Nginx.
-
-Yêu cầu:
-
-- Các thành phần cần đóng gói có Dockerfile phù hợp.
-- Có thể scale Backend instance.
-- Nginx hỗ trợ Reverse Proxy, Load Balancing và WebSocket.
-- Có volume cho dữ liệu cần lưu.
-- Có file mẫu biến môi trường; không commit secret thật.
-- Hệ thống khởi chạy được chỉ bằng một lệnh theo hướng dẫn README.
-
-### 8.3. Tài liệu và bằng chứng kiểm thử
-
-- `project-vision.md`
-- `project-scope.md`
-- `feature-catalog.md`
-- `glossary.md`
-- `project-roadmap.md`
-- README hướng dẫn cài đặt và chạy.
-- Sơ đồ kiến trúc và luồng dữ liệu.
-- API/Database design khi hoàn thiện.
-- Báo cáo kiểm thử chức năng, realtime, WebRTC, tải và chịu lỗi.
-- Video/demo nghiệm thu.
+| Module | Level 1 (Chat cơ bản) | Level 2 (Nhóm & Media) | Level 3 (WebRTC) | Level 4 (Hiệu năng & Tải) |
+| :--- | :--- | :--- | :--- | :--- |
+| `AUTH` | Đăng ký, đăng nhập JWT | Kiểm tra phiên | Xác thực signaling | Bảo vệ API dưới tải cao |
+| `USER` | Hồ sơ cơ bản | Avatar / hiển thị | Thông tin người gọi | Cache Redis |
+| `CONTACT` | Tìm email/tên, kết bạn | Chọn bạn tạo nhóm | Kiểm tra quyền gọi | Cache Redis |
+| `CONV` | Hội thoại 1-1 | Hội thoại nhóm | Gắn ngữ cảnh cuộc gọi | Xuyên nhiều Backend |
+| `MSG` | Văn bản 1-1, lịch sử, Sent/Seen | Văn bản nhóm, Markdown (`M2`) | Sự kiện cuộc gọi | Chống trùng, tối ưu index |
+| `GROUP` | — | Tạo/thêm/xóa/rời/giải tán | *(Gọi nhóm ở M3)* | Kiểm thử nhiều nhóm |
+| `MEDIA` | — | Ảnh, file, preview | — | *(Nén bất đồng bộ optional)* |
+| `RTC` | WebSocket cơ bản | Presence, Typing | Signaling WebRTC | Redis Adapter / Pub/Sub |
+| `SEARCH` | Tìm user (`CONTACT-01`) | *(Tìm hội thoại/nhóm ở M2)* | — | Tối ưu index / cache |
+| `CALL` | — | — | Video 1-1, mic/cam/ringing | — |
+| `PRIVACY` | AuthZ cơ bản | Quyền trưởng nhóm, upload | Quyền gọi | Chống XSS/lạm dụng |
+| `NOTI` | Thông báo in-app | Sự kiện nhóm | Cuộc gọi đến (`NOTI-04`) | Kiểm thử tải |
+| `INFRA` | DB chính (MongoDB) | Lưu trữ tệp cục bộ | STUN (cơ bản) | Nginx LB, Docker Compose, Log |
+| `SETTINGS`/`DEVICE`/`ADMIN`/`AI` | — | Cơ bản nếu cần | — | `ADMIN-04` (nếu cần); còn lại M3–M4 |
 
 ---
 
-## 9. Ma trận liên kết Roadmap với Module
+## 6. Quality Gates giữa các cấp độ
 
-| Module | Cấp độ 1 | Cấp độ 2 | Cấp độ 3 | Cấp độ 4 |
-|---|---|---|---|---|
-| AUTH | Đăng ký/đăng nhập JWT | Hoàn thiện phiên | Kiểm tra quyền khi gọi | Chịu tải và bảo vệ API |
-| USER | Hồ sơ cơ bản | Presence/avatar/media | Thông tin người gọi | Cache khi cần |
-| CONTACT | Tìm kiếm/kết bạn | Quan hệ nhóm | Kiểm tra quyền gọi | Cache danh sách nếu cần |
-| CONV | Chat 1-1 | Chat nhóm | Hội thoại cuộc gọi | Hoạt động qua nhiều Backend |
-| MSG | Văn bản 1-1, Local DB | Tin nhắn nhóm/media reference | Sự kiện cuộc gọi | Offline queue, retry, ACK, đồng bộ instance |
-| GROUP | — | Tạo/quản lý nhóm ≤20 | Phòng thoại nhóm | Kiểm thử nhiều nhóm đồng thời |
-| MEDIA | — | Ảnh/file/preview | Media trong cuộc gọi nếu có | Xử lý nền Optional, backup/transfer |
-| RTC | WebSocket chat | Presence/typing | Signaling | Redis Adapter/Pub/Sub |
-| SEARCH | Tìm user cơ bản | Tìm nhóm/hội thoại | — | Tối ưu/cache nếu cần |
-| CALL | — | Chuẩn bị lời mời/thông báo | WebRTC 1-1, phòng thoại | Mở rộng nhóm và kiểm thử hiệu năng |
-| PRIVACY | Auth/permission nền tảng | Quyền nhóm/media | Quyền cuộc gọi | Rà soát bảo mật và kiểm thử |
-| ADMIN | — | Chức năng cơ bản nếu cần | — | Monitoring/quản trị vận hành |
-| AI | — | — | — | Could Have nếu đủ thời gian |
-| SETTINGS | Tối thiểu | Cài đặt cơ bản | Âm thanh/camera nếu cần | Hoàn thiện |
-| DEVICE | Chuẩn bị định danh thiết bị | Tối đa 3 thiết bị và đồng bộ | Kiểm tra phiên cuộc gọi | Test reconnect/failover |
-| NOTI | Trạng thái cơ bản | Thông báo chat/nhóm | Cuộc gọi đến/kêu gọi phòng | Kiểm thử khi tải cao |
-
-Ma trận cho thấy việc thiết kế kiến trúc và dữ liệu cần bắt đầu từ Cấp độ 1, dù một số tính năng chỉ hoàn thiện ở cấp độ sau.
-
-## 10. Cổng kiểm tra giữa các cấp độ
-
-Trước khi chuyển sang cấp độ tiếp theo, nhóm nên thực hiện các hoạt động sau:
-
-| Cổng | Điều kiện chuyển tiếp |
-|---|---|
-| Gate 1 → 2 | Đăng nhập, danh bạ, chat 1-1 và lưu lịch sử local hoạt động ổn định; có test cơ bản. |
-| Gate 2 → 3 | Group chat, media cơ bản, Presence và Typing hoạt động; quyền nhóm/giới hạn 20 được kiểm tra. |
-| Gate 3 → 4 | Signaling và gọi 1-1 hoạt động; xử lý luồng lỗi cuộc gọi; có tài liệu kiến trúc và log. |
-| Gate 4 → Graduation | Docker Compose, Nginx, nhiều Backend, Redis adapter, monitoring, kiểm thử chịu lỗi/tải và đủ bằng chứng nghiệm thu. |
-
-## 11. Những chỉ tiêu cần định lượng thêm
-
-Roadmap đặt ra mục tiêu sản phẩm và hạ tầng, nhưng các ngưỡng sau cần được nhóm chốt khi có môi trường kiểm thử:
-
-- Độ trễ P50/P95/P99 của API và gửi/nhận tin nhắn.
-- Số tin nhắn/giây có thể xử lý.
-- Tỷ lệ lỗi tối đa trong bài test tải.
-- Thời gian phát hiện Backend instance lỗi.
-- Thời gian client reconnect và đồng bộ lại.
-- Thời hạn lưu tạm tin nhắn offline (TTL).
-- Kích thước tối đa của ảnh/video/file.
-- Số người truyền media đồng thời trong phòng thoại/video nhóm.
-- Cấu hình phần cứng/máy chủ dùng cho bài test 1.000 người online.
-
-Không nên tuyên bố đạt 1.000 người dùng đồng thời hoặc High Availability chỉ dựa trên việc Docker Compose khởi chạy thành công; cần có kết quả kiểm thử và số liệu minh chứng.
+| Gate | Điều kiện chuyển tiếp tối thiểu |
+| :--- | :--- |
+| **Gate 1 → 2** | Auth JWT, danh bạ/kết bạn, chat 1-1 real-time, tải lại lịch sử và trạng thái Sent/Seen hoạt động ổn định; Backend từ chối request không hợp lệ. |
+| **Gate 2 → 3** | Group chat đúng quyền trưởng nhóm, gửi ảnh/file + preview, Presence & Typing hoạt động thời gian thực. |
+| **Gate 3 → 4** | Signaling và gọi video 1-1 P2P hoạt động; bật/tắt mic/cam, kết thúc và ringing popup xử lý đúng; xử lý từ chối/mất kết nối. |
+| **Gate 4 → Nộp bài** | `docker-compose up` chạy 1 lệnh; Nginx LB + Redis Adapter + Cache hoạt động; có log ≥2 Backend container; hoàn tất đủ deliverables & kiểm tra không dính thư mục rác. |
 
 ---
 
-**Kết thúc — Project Roadmap v1.0**
+## 7. Chỉ tiêu cần định lượng & điểm cần PoC (đầu vào R3 / R6)
+
+- **Chỉ tiêu chưa chốt số cứng (cần định lượng ở R3/R6):** độ trễ P50/P95/P99 của API & gửi tin, throughput, tỷ lệ lỗi tối đa khi test tải, thời gian reconnect, kích thước tối đa tệp đính kèm, TTL cache / tin tạm, số kết nối đồng thời đạt được trên phần cứng nhóm, số luồng media đồng thời (nếu mở rộng gọi nhóm).
+- **Điểm cần PoC (R6):**
+  - `PoC-1 (Realtime & Scaling)`: Socket.IO + Redis Adapter qua Nginx với ≥2 Backend container, reconnect & chống trùng.
+  - `PoC-2 (Auth)`: JWT, phân quyền, quản lý phiên/thu hồi.
+  - `PoC-3 (Upload/Media)`: tải tệp, preview an toàn, kiểm soát kích thước/định dạng.
+  - *(Tùy chọn cho M3)* `PoC-4`: WebRTC qua NAT khác mạng (STUN/TURN), `SQLite WASM/OPFS`, *Device Drop* P2P.
+
+---
+
+## 8. Phương án giảm phạm vi nếu trễ tiến độ
+
+Theo [governance.md](../R0-foundation/governance.md), thứ tự cắt/trì hoãn ưu tiên từ ít ảnh hưởng điểm số nhất:
+1. Toàn bộ `M4` (*Experimental*) → 2. Tính năng `Advanced` & `Extended` (`M3`) → 3. `INFRA-05` (Message Queue optional), `MEDIA-08`, `ADMIN-04`, `AUTH-07` → 4. Tính năng `Should` phụ của `USER`/`CONTACT`/`SEARCH`/`SETTINGS`.
+- **Không cắt:** Core Level 1–2, WebRTC 1-1 (Level 3), Nginx + Redis Adapter + Cache + Docker Compose (Level 4), bảo mật cơ bản và các deliverables bắt buộc.
+
+---
+
+## 9. Mốc thời gian hành chính & sản phẩm bàn giao
+
+| Mốc | Thời hạn | Ghi chú |
+| :--- | :--- | :--- |
+| Kế hoạch Research (R0–R7) | 21 ngày (`2026-12-28` → `2027-01-17`) | Theo [governance.md](../R0-foundation/governance.md) |
+| Hạn tạo / gia nhập nhóm trên ELIT | Hết `30/12/2026` | `31/12/2026` GV phân bổ nếu chưa có nhóm |
+| Hạn đăng ký đề tài | Hết `31/12/2026` | Qua ELIT |
+| Hạn nộp link GitLab Khoa | Hết `09/01/2027` | Trễ tối đa `12/01/2027` (bị trừ điểm) |
+| Hạn hoàn thành bài cuối kỳ | `12/03/2027 23:59` | |
+| Khóa link Git | `13/03/2027` | Sau mốc này mọi thay đổi có thể bị trừ điểm / `0đ` |
+
+Danh sách **6 sản phẩm bàn giao bắt buộc** và **các quy định điểm trừ** (push Git 14/28 ngày, nộp trễ, thư mục rác, video demo) được quản lý tập trung tại [project-scope.md](./project-scope.md#6-sản-phẩm-bàn-giao-confirmed).
+
+---
+
+## 10. Lịch sử phiên bản
+
+| Phiên bản | Ngày | Tác giả | Tóm tắt thay đổi |
+| :--- | :--- | :--- | :--- |
+| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — cần họp chốt)* | Tích hợp 3 trục phân loại (Level / Tầng / Mốc) kèm bảng ánh xạ; mô tả đủ 10 trường cho `M1`–`M4`; khôi phục nguyên tắc xuyên suốt, ma trận Module × Level, Quality Gates, chỉ tiêu cần định lượng, danh sách PoC và phương án giảm phạm vi. |
+| `1.1.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài)* | Điều chỉnh bám sát 4 level của Đề tài 2 và mốc thời gian `team-info.md`. |
+| `1.0.0` | `2026-12-27` | Nguyễn Văn Tài | Bản lộ trình ban đầu (commit `aec8f36`). |

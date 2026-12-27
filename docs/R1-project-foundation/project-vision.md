@@ -1,195 +1,171 @@
-# Yumo — Project Vision
+# Yumo — Project Vision (Tầm nhìn dự án)
 
-> **Phiên bản:** 1.0  
-> **Ngày cập nhật:** 27/12/2026  
-> **Trạng thái:** Bản nền để nhóm xem xét và thống nhất  
-> **Loại tài liệu:** Project Vision  
-> **Tài liệu liên quan:** [project-scope.md](project-scope.md), [feature-catalog.md](feature-catalog.md), [glossary.md](glossary.md), [project-roadmap.md](project-roadmap.md)
+| Thuộc tính | Giá trị |
+| :--- | :--- |
+| Mã tài liệu | `R1-VIS-01` |
+| Trạng thái | `Draft` *(Trần Ngọc Tấn sửa dựa trên bản gốc của Nguyễn Văn Tài — cần họp nhóm chốt)* |
+| Phiên bản | `1.2.0` |
+| Ngày tạo | `2026-12-27` |
+| Owner | Trần Ngọc Tấn *(A — Product, Analysis & Frontend)* |
+| Reviewer | Nguyễn Văn Tài *(B — System, Backend & Infrastructure)* |
+| Nguồn tham chiếu | [`Do an cuoi ky Full-Stack.docx`](../../rubric/Do%20an%20cuoi%20ky%20Full-Stack.docx), [`Bang danh gia DA Full-Stack.xlsx`](../../Bang%20danh%20gia%20DA%20Full-Stack.xlsx), [yumo-research-3w.html](../references/yumo-research-3w.html), [yumo-cau-hinh-tham-khao.html](../references/yumo-cau-hinh-tham-khao.html), [governance.md](../R0-foundation/governance.md), [team-info.md](../R0-foundation/team-info.md) |
 
 ---
 
-## 1. Tầm nhìn sản phẩm
+## 1. Yumo là gì?
 
-**Yumo là ứng dụng giao tiếp trực tuyến giúp người dùng nhắn tin, gọi thoại, gọi video và tổ chức các cuộc trò chuyện nhóm trong một trải nghiệm dễ sử dụng, đồng thời là đồ án thực hành xây dựng một sản phẩm Full-stack có kiến trúc triển khai và vận hành phân tán.**
+**Yumo** là nền tảng nhắn tin và gọi điện trực tuyến thời gian thực dành cho người dùng Việt và phổ thông, kết hợp trải nghiệm giao tiếp cá nhân/nhóm trực quan (tham khảo Zalo Web, Messenger, Discord, Telegram) với bài toán kỹ thuật về **mở rộng (scalability), chịu tải và kiểm soát dữ liệu phía người dùng**.
 
-Yumo tham khảo trải nghiệm giao tiếp cá nhân trực quan của Instagram/Messenger và mô hình nhóm, phòng thoại của Discord. Các sản phẩm này chỉ là nguồn tham khảo về cách tổ chức trải nghiệm; Yumo không đặt mục tiêu sao chép nguyên trạng giao diện, thương hiệu hoặc toàn bộ chức năng của các ứng dụng đó.
+Dự án phục vụ đồng thời hai mục tiêu nối tiếp:
+- **Trước mắt (Môn học):** hoàn thành đồ án cuối kỳ môn **Fullstack Web Development** (Đề tài 2 — *Real-time Chat & Video Call Platform*).
+- **Dài hạn (Định hướng tốt nghiệp):** phát triển thành sản phẩm có chiều sâu kỹ thuật về phân tán, đồng bộ đa thiết bị, lưu trữ *Local-first*, sao lưu cá nhân và quyền riêng tư.
+
+> Tài liệu này chỉ quản lý **tầm nhìn, bài toán, giá trị và định hướng chiến lược**. Ranh giới phạm vi và ràng buộc nằm tại [project-scope.md](./project-scope.md); danh mục chức năng và MoSCoW nằm tại [feature-catalog.md](./feature-catalog.md); trình tự triển khai nằm tại [project-roadmap.md](./project-roadmap.md).
+
+---
 
 ## 2. Bài toán cần giải quyết
 
-Yumo hướng đến nhu cầu giao tiếp từ xa trong một ứng dụng thống nhất. Người dùng cần có khả năng:
+### 2.1. Bài toán người dùng
+Người dùng phổ thông, nhóm học tập và nhóm làm việc nhỏ cần một không gian giao tiếp thống nhất để:
+- Tìm kiếm người dùng, kết nối bạn bè và nhắn tin 1-1 theo thời gian thực.
+- Tổ chức nhóm trò chuyện, chia sẻ hình ảnh/tệp đính kèm có xem trước (*preview*).
+- Theo dõi trạng thái hiện diện (*Online/Offline*), chỉ báo đang soạn tin (*typing*) và trạng thái gửi/nhận/xem rõ ràng.
+- Thực hiện cuộc gọi thoại/video cá nhân và (dài hạn) phòng thoại/video nhóm.
+- **Định hướng mở rộng:** giữ quyền kiểm soát dữ liệu tốt hơn thông qua trải nghiệm *Local-first*, đồng bộ đa thiết bị, sao lưu tùy chọn lên Google Drive và truyền tệp trực tiếp giữa các thiết bị (*Device Drop*).
 
-- Tìm kiếm người dùng và kết nối với nhau.
-- Nhắn tin cá nhân theo thời gian thực.
-- Tạo nhóm để học tập, làm việc hoặc trò chuyện.
-- Gửi ảnh, video và tệp trong hội thoại.
-- Gọi thoại/gọi video cá nhân và sử dụng phòng thoại nhóm.
-- Kêu gọi/thông báo cho thành viên nhóm tham gia phòng thoại khi cần.
-- Tiếp tục nhận tin nhắn khi thiết bị bị offline rồi kết nối lại.
-- Sử dụng cùng một tài khoản trên tối đa 3 thiết bị và đồng bộ tin nhắn giữa các thiết bị đó.
-
-Bài toán kỹ thuật đi kèm là làm thế nào để ứng dụng tiếp tục phục vụ khi lượng kết nối tăng, nhiều Backend instance cùng hoạt động hoặc một Backend instance gặp sự cố.
-
-## 3. Đối tượng người dùng
-
-Yumo hướng đến **người dùng phổ thông**, không giới hạn vào một ngành nghề hoặc nhóm tuổi cụ thể trong phạm vi đồ án.
-
-Những nhóm sử dụng tiêu biểu:
-
-- Bạn bè và người thân cần trò chuyện từ xa.
-- Sinh viên và nhóm học tập cần trao đổi nội dung, chia sẻ tệp và gọi nhóm.
-- Nhóm làm việc nhỏ cần một không gian hội thoại chung.
-- Người dùng cá nhân muốn nhắn tin và gọi điện trên nhiều thiết bị.
-
-### Nhu cầu ưu tiên
-
-1. Giao diện dễ hiểu, dễ làm quen.
-2. Các thao tác thường dùng cần rõ ràng và nhanh.
-3. Tin nhắn được gửi/nhận ổn định, không cần tải lại trang.
-4. Trạng thái kết nối, gửi, nhận và đã xem được thể hiện dễ hiểu.
-5. Ứng dụng hoạt động phù hợp trên các thiết bị mà nhóm lựa chọn triển khai.
-
-## 4. Bối cảnh sử dụng chính
-
-| Bối cảnh | Nhu cầu của người dùng |
-|---|---|
-| Trò chuyện cá nhân | Tìm người dùng, kết bạn, mở hội thoại và nhắn tin 1-1. |
-| Học tập/làm việc nhóm | Tạo nhóm, thêm thành viên, trao đổi tin nhắn và tệp. |
-| Trò chuyện từ xa | Gọi thoại hoặc video cá nhân. |
-| Họp/thảo luận nhóm | Mở phòng thoại, gửi thông báo/kêu gọi thành viên tham gia. |
-| Dùng nhiều thiết bị | Nhắn tin trên điện thoại và nhận được nội dung đồng bộ trên laptop/tablet. |
-| Thiết bị tạm offline | Thiết bị kết nối lại và nhận các tin nhắn còn trong thời hạn lưu tạm. |
-| Đổi thiết bị | Người dùng có thể khôi phục lịch sử từ thiết bị chính; nếu không khôi phục thì thiết bị mới không có lịch sử cũ. |
-
-## 5. Điểm khác biệt và định hướng
-
-### 5.1. Trải nghiệm người dùng
-
-- Giao diện dễ dùng, dễ làm quen nhanh.
-- Tập trung vào các thao tác cốt lõi: nhắn tin, tạo nhóm, gửi media và bắt đầu cuộc gọi.
-- Hướng đến trải nghiệm mượt mà trong giới hạn hạ tầng đồ án.
-
-### 5.2. Quy mô và khả năng chịu tải
-
-- Mục tiêu kiểm thử **1.000 người dùng online đồng thời**.
-- Mỗi tài khoản được đăng nhập tối đa **3 thiết bị đồng thời**.
-- Nếu 1.000 tài khoản cùng sử dụng đủ 3 thiết bị, hệ thống có thể phải quản lý khoảng **3.000 kết nối thiết bị**.
-- Khi một Backend instance gặp sự cố, Load Balancer cần ngừng điều phối yêu cầu mới tới instance lỗi và chuyển sang instance còn hoạt động.
-
-### 5.3. Giao tiếp nhóm
-
-- Mỗi nhóm có tối đa **20 thành viên**, tính cả trưởng nhóm.
-- Hỗ trợ trò chuyện nhóm và phòng thoại nhóm.
-- Có chức năng thông báo/kêu gọi thành viên tham gia phòng thoại; lời mời không tự động bật micro/camera hoặc ép người dùng tham gia.
-
-### 5.4. Kiến trúc Local-first
-
-Yumo định hướng lưu trữ kết hợp:
-
-- **Central Database:** quản lý tài khoản, hồ sơ cơ bản, quan hệ bạn bè, nhóm, thành viên, thiết bị và metadata cần thiết để vận hành.
-- **Local Database:** lưu lâu dài lịch sử tin nhắn trên thiết bị người dùng.
-- **Temporary Message Relay/Queue:** giữ tạm bản tin đã mã hóa để chuyển tiếp tới thiết bị chưa nhận; xóa/đánh dấu hoàn tất theo ACK và thời hạn được quy định.
-- **Media:** ưu tiên lưu trên thiết bị; người dùng có thể tự chọn sao lưu lên Google Drive.
-
-Backend không được xem là kho lưu lịch sử hội thoại lâu dài trong thiết kế hiện tại.
-
-### 5.5. Định hướng AI
-
-AI thuộc nhóm **Could Have**. Nhóm chưa xác định use case cụ thể; AI không phải điều kiện nghiệm thu của phiên bản cốt lõi. Chỉ bổ sung khi nhóm thống nhất mục tiêu, dữ liệu được phép sử dụng, chi phí và rủi ro quyền riêng tư.
-
-## 6. Giá trị học thuật
-
-Yumo được xây dựng trước hết như đồ án tốt nghiệp và môi trường thực hành quy trình phát triển sản phẩm Full-stack, không đặt mục tiêu thương mại hóa ngay trong phạm vi 1.0.
-
-Nhóm muốn nghiên cứu, thực hành và chứng minh 10 năng lực sau:
-
-| STT | Giá trị học thuật | Nội dung cần thực hành/chứng minh |
-|---:|---|---|
-| 1 | Full-stack Development | Xây dựng giao diện, Backend, API, xác thực và dữ liệu. |
-| 2 | Real-time System | WebSocket, sự kiện thời gian thực, nhắn tin và gọi thoại/video. |
-| 3 | Distributed System | Nhiều Backend instance và dịch vụ dùng chung phối hợp. |
-| 4 | Load Balancing | Phân phối request/kết nối tới nhiều Backend instance. |
-| 5 | High Availability | Phát hiện và xử lý khi một Backend instance gặp lỗi; đánh giá điểm lỗi đơn ở dịch vụ phụ thuộc. |
-| 6 | Database Architecture | Kết hợp Central Database, Local Database, hàng đợi tin nhắn tạm và đồng bộ đa thiết bị. |
-| 7 | Docker & DevOps | Container hóa, cấu hình môi trường, triển khai bằng Docker Compose. |
-| 8 | Security | Xác thực, phân quyền, bảo vệ dữ liệu, quản lý thiết bị và quy trình khôi phục. |
-| 9 | Scalability & Performance | Thiết kế và kiểm thử mục tiêu 1.000 người dùng online đồng thời. |
-| 10 | System Monitoring | Theo dõi trạng thái dịch vụ, tải, lỗi, kết nối và hàng đợi. |
-
-## 7. Tiêu chí đánh giá thành công
-
-Nhóm đã chọn 9 tiêu chí đánh giá thành công ban đầu:
-
-| STT | Tiêu chí | Mục tiêu kiểm chứng |
-|---:|---|---|
-| 1 | System Capacity | Kiểm thử với mục tiêu 1.000 người dùng online đồng thời trong môi trường được mô tả rõ. |
-| 2 | High Availability | Khi một Backend instance ngừng hoạt động, hệ thống phát hiện và chuyển request mới sang instance còn hoạt động. |
-| 3 | Message Reliability | Không mất tin nhắn đã được hệ thống xác nhận tiếp nhận bền vững trong các kịch bản lỗi nằm trong phạm vi bảo vệ đã thiết kế. |
-| 4 | Multi-device | Một tài khoản sử dụng tối đa 3 thiết bị và tin nhắn được đồng bộ tới các thiết bị hợp lệ. |
-| 5 | Offline Messaging | Thiết bị offline nhận lại tin nhắn sau khi kết nối lại nếu tin nhắn còn trong thời hạn lưu tạm. |
-| 6 | Communication | Gọi cá nhân và sử dụng phòng thoại/video nhóm trong giới hạn sản phẩm; quy mô truyền media phải được kiểm thử. |
-| 7 | Security | Người không có quyền không thể truy cập dữ liệu hoặc chức năng của người khác. |
-| 8 | Data Recovery | Khôi phục dữ liệu sang thiết bị mới bằng quy trình xác nhận từ thiết bị chính và PIN sao lưu; nêu rõ giới hạn khi không có bản sao lưu. |
-| 9 | Monitoring | Theo dõi trạng thái dịch vụ, tải hệ thống và phát hiện Backend instance gặp lỗi. |
-
-### Bằng chứng nghiệm thu dự kiến
-
-- Báo cáo kiểm thử tải, cấu hình máy, số kết nối và kết quả đo.
-- Video/log mô tả Backend instance bị dừng và request mới được xử lý bởi instance khác.
-- Kịch bản tin nhắn offline và đồng bộ sau khi online.
-- Kịch bản đồng bộ tin nhắn trên điện thoại, laptop và tablet.
-- Kịch bản từ chối thiết bị đăng nhập thứ tư khi chưa thu hồi thiết bị cũ.
-- Kịch bản tạo nhóm 20 thành viên và từ chối thành viên thứ 21.
-- Kịch bản gọi cá nhân và phòng thoại/video nhóm.
-- Kịch bản khôi phục dữ liệu từ thiết bị chính sang thiết bị mới.
-- Dashboard/log monitoring thể hiện trạng thái dịch vụ.
-
-## 8. Các giới hạn sản phẩm đã thống nhất
-
-| Hạng mục | Giới hạn/mục tiêu |
-|---|---:|
-| Người dùng online đồng thời | 1.000 |
-| Thành viên tối đa trong một nhóm | 20, bao gồm trưởng nhóm |
-| Thiết bị đăng nhập tối đa trên một tài khoản | 3 |
-| Gọi cá nhân | 1-1, thoại và video |
-| Phòng thoại/video nhóm | Theo nhóm tối đa 20 thành viên; số người truyền media đồng thời phải được kiểm thử riêng |
-
-**1.000 người dùng online đồng thời là mục tiêu kiểm thử, không phải giới hạn tổng số tài khoản đăng ký.** Đây cũng không phải cam kết 1.000 người cùng tham gia một phòng gọi.
-
-## 9. Nguyên tắc lưu trữ và đồng bộ
-
-1. Tin nhắn được lưu lâu dài trên Local Database của từng thiết bị.
-2. Khi gửi tin, thiết bị lưu bản tin cục bộ trước khi chuyển đến Backend theo thiết kế đồng bộ.
-3. Backend kiểm tra quyền và chuyển tiếp bản tin đã mã hóa.
-4. Thiết bị nhận lưu thành công vào Local Database rồi mới gửi ACK.
-5. Thiết bị offline có bản tin chờ riêng theo thiết bị; bản tin được giữ trong hàng đợi tới khi nhận ACK hoặc hết hạn.
-6. Mỗi tin nhắn cần ID duy nhất; đồng bộ cần cursor/sequence và cơ chế chống trùng.
-7. Khi đăng nhập thiết bị mới, người dùng có thể nhập PIN sao lưu 6 chữ số và phải được thiết bị chính xác nhận trước khi truyền dữ liệu.
-8. Nếu không thực hiện khôi phục, thiết bị mới đăng nhập nhưng không có lịch sử cũ.
-9. Media được lưu trên thiết bị; Google Drive là lựa chọn sao lưu do người dùng chủ động cấp quyền.
-10. Google Drive của người gửi không tự động cấp quyền xem file cho người nhận; cơ chế gửi media cần được thiết kế riêng.
-
-## 10. Các giả định và điểm còn mở
-
-Các vấn đề sau chưa được xem là quyết định công nghệ cuối cùng:
-
-- Nền tảng client cụ thể (Web, Android, iOS, Desktop hay kết hợp).
-- Cơ chế xác thực email, số điện thoại hoặc cả hai.
-- Công nghệ Central Database và Local Database cuối cùng.
-- Thư viện WebSocket và cách cấu hình Redis Adapter.
-- Lựa chọn Message Queue và thời hạn lưu tạm.
-- Cơ chế truyền media cho người nhận.
-- Mức độ triển khai mã hóa đầu cuối (E2EE).
-- Cơ chế thêm thiết bị thứ tư khi tài khoản đã đạt giới hạn 3 thiết bị.
-- Số người thực sự truyền media đồng thời trong cuộc gọi nhóm.
-- Ngưỡng độ trễ, throughput, tỷ lệ lỗi và thời gian phục hồi cụ thể.
-- Use case AI nếu nhóm quyết định phát triển.
-
-Các quyết định trên sẽ được chốt ở giai đoạn thiết kế kỹ thuật. Không được coi một công nghệ đề xuất trong tài liệu là lựa chọn cuối cùng nếu nhóm chưa thống nhất.
-
-## 11. Tuyên bố tầm nhìn
-
-Yumo hướng đến một ứng dụng giao tiếp dễ sử dụng, hỗ trợ nhắn tin và gọi điện cá nhân/nhóm, đồng bộ tối đa 3 thiết bị trên mỗi tài khoản và giới hạn 20 thành viên mỗi nhóm. Điểm trọng tâm của đồ án là kết hợp trải nghiệm giao tiếp thời gian thực với kiến trúc Local-first, Backend có khả năng mở rộng, Load Balancing, Docker, giám sát và kiểm thử chịu tải ở mục tiêu 1.000 người dùng online đồng thời.
+### 2.2. Bài toán kỹ thuật & nghiên cứu
+Bên cạnh chức năng giao tiếp, dự án tập trung giải quyết các câu hỏi kỹ thuật có giá trị học thuật:
+1. Làm sao để nhiều Backend instance cùng xử lý kết nối thời gian thực mà tin nhắn vẫn đến đúng người nhận?
+2. Làm sao để cân bằng tải HTTP/WebSocket, giảm tải truy vấn cơ sở dữ liệu bằng bộ nhớ đệm (*cache*) và duy trì khả năng phục vụ khi một Backend instance gặp sự cố?
+3. Làm sao để kết hợp yêu cầu lưu **Message Logs** trên máy chủ (theo đề bài) với trải nghiệm **Local-first** và đồng bộ đa thiết bị mà không mất/trùng tin nhắn?
+4. Làm sao để thiết kế cơ chế gọi P2P WebRTC ổn định và đánh giá giới hạn thực tế khi mở rộng sang gọi nhóm?
+5. Làm sao để bảo vệ dữ liệu người dùng, phân quyền ở Backend và hỗ trợ sao lưu/khôi phục minh bạch?
 
 ---
 
-**Kết thúc — Project Vision v1.0**
+## 3. Người dùng mục tiêu và bối cảnh sử dụng
+
+| Nhóm người dùng | Bối cảnh sử dụng chính | Nhu cầu ưu tiên |
+| :--- | :--- | :--- |
+| Bạn bè, cá nhân | Tìm kiếm, kết bạn, nhắn tin và gọi thoại/video 1-1 | Giao diện dễ dùng, phản hồi nhanh, trạng thái gửi/xem rõ ràng |
+| Sinh viên, nhóm học tập | Tạo nhóm, trao đổi nội dung, gửi ảnh và tài liệu | Quản lý thành viên theo quyền, xem trước tệp, tìm kiếm thuận tiện |
+| Nhóm làm việc nhỏ | Phối hợp từ xa trên nhiều thiết bị (web/laptop/điện thoại) | Đồng bộ ổn định, hoạt động mượt khi chuyển mạng hoặc tạm offline |
+| Người dùng quan tâm dữ liệu cá nhân *(dài hạn)* | Tự sao lưu lịch sử/media và chuyển tệp giữa thiết bị riêng | Minh bạch nơi lưu trữ, kiểm soát quyền chia sẻ, sao lưu tùy chọn |
+
+---
+
+## 4. Giá trị mang lại và điểm khác biệt dự kiến
+
+### 4.1. Giá trị cốt lõi (theo Đề tài 2)
+- Giao tiếp tức thời, không cần tải lại trang, phản hồi mượt.
+- Tích hợp trọn luồng từ chat văn bản, nhóm, đa phương tiện đến gọi video 1-1 WebRTC.
+- Kiến trúc sẵn sàng mở rộng ngang (*horizontal scaling*) bằng Docker Compose, Nginx, Redis Pub/Sub/Adapter và Redis Cache.
+
+### 4.2. Định hướng khác biệt dự kiến (theo `yumo-cau-hinh-tham-khao.html` — `Proposed`)
+1. **Local-first:** ghi dữ liệu cục bộ trước để hiển thị ngay, sau đó đồng bộ khi có mạng.
+2. **Cross-device synchronization:** đồng bộ tin nhắn và trạng thái giữa nhiều thiết bị hợp lệ của cùng tài khoản (giới hạn số thiết bị là thông số đề xuất chưa chốt — xem [project-scope.md](./project-scope.md)).
+3. **Drive Backup:** đóng gói, mã hóa và sao lưu dữ liệu tùy chọn lên Google Drive cá nhân do người dùng chủ động cấp quyền (tách biệt với luồng gửi media cho người nhận).
+4. **Device Drop:** ghép thiết bị, bắt tay qua server và truyền tệp trực tiếp P2P.
+5. **Privacy & quyền kiểm soát dữ liệu:** phân quyền nghiêm ngặt ở Backend, thu hồi phiên/thiết bị và hướng nghiên cứu mã hóa đầu cuối (*E2EE*) cho *Secret Chat*.
+
+---
+
+## 5. Phân tầng định hướng sản phẩm
+
+| Tầng | Vai trò | Nhóm năng lực tiêu biểu | Trạng thái |
+| :--- | :--- | :--- | :--- |
+| **Core** | Đáp ứng đầy đủ Level 1–4 của Đề tài 2 | Auth (JWT), danh bạ, chat 1-1, nhóm, ảnh/tệp + preview, Presence/Typing, WebRTC 1-1, Redis Pub/Sub/Adapter, Nginx LB, Redis Cache, Docker Compose | `Confirmed` *(theo đề bài)* |
+| **Extended** | Điểm khác biệt chủ lực của Yumo | *Local-first*, đồng bộ đa thiết bị, *Drive Backup*, *Device Drop* | `Proposed` *(cần cân đối thời gian)* |
+| **Advanced** | Mở rộng chiều sâu kỹ thuật cho tốt nghiệp | Desktop (Tauri), E2EE (*Secret Chat*), gọi thoại/video nhóm, Community, Passkey/TOTP | `Proposed` *(sau Core)* |
+| **Experimental** | Hướng nghiên cứu tương lai | AI Local, Plugin, Automation, Mini Apps | `Open Question` |
+
+---
+
+## 6. Giá trị học thuật
+
+Dự án hướng đến thực hành và chứng minh 10 năng lực cốt lõi của kỹ sư phần mềm Full-stack:
+
+| STT | Năng lực học thuật | Nội dung thực hành / chứng minh | Giai đoạn trọng tâm |
+|---:| :--- | :--- | :--- |
+| 1 | Full-stack Development | Xây dựng giao diện, Backend API, xác thực và quản lý dữ liệu | Môn học |
+| 2 | Real-time System | WebSocket/Socket.IO, Presence, Typing, sự kiện tức thời | Môn học |
+| 3 | Distributed System | Nhiều Backend instance phối hợp qua dịch vụ dùng chung | Môn học |
+| 4 | Load Balancing | Nginx phân phối HTTP & WebSocket tới nhiều Backend container | Môn học |
+| 5 | High Availability | Phát hiện và ngừng điều phối request mới tới instance lỗi; đánh giá điểm lỗi đơn | Môn học / Tốt nghiệp |
+| 6 | Database Architecture | Kết hợp CSDL máy chủ (MongoDB), Redis cache và (mở rộng) Local DB / đồng bộ | Môn học / Tốt nghiệp |
+| 7 | Docker & DevOps | Container hóa, `docker-compose.yml` chạy bằng 1 lệnh, CI/CD | Môn học |
+| 8 | Security | JWT, phân quyền Backend, bảo vệ tệp/phiên, định hướng E2EE & khôi phục | Môn học / Tốt nghiệp |
+| 9 | Scalability & Performance | Kiểm thử chịu tải có số liệu thực tế và phân tích nút thắt cổ chai | Môn học / Tốt nghiệp |
+| 10 | System Monitoring | Theo dõi log, sức khỏe dịch vụ, số kết nối và trạng thái hàng đợi | Môn học / Tốt nghiệp |
+
+---
+
+## 7. Mục tiêu ngắn hạn, trung hạn và dài hạn
+
+| Tầm nhìn | Khoảng thời gian | Mục tiêu chính |
+| :--- | :--- | :--- |
+| **Ngắn hạn (Môn học)** | Học kỳ 2, 2026–2027 (hạn `12/03/2027`) | Hoàn thiện Core Level 1–4 ổn định, đáp ứng 20 tiêu chí đánh giá và đầy đủ deliverables bắt buộc. |
+| **Trung hạn (Sau môn học)** | Sau `03/2027` | Hoàn thiện và kiểm chứng 3 tính năng chủ lực (*Local-first*, *Drive Backup*, *Device Drop*), đồng bộ đa thiết bị và kiểm thử tải bài bản. |
+| **Dài hạn (Tốt nghiệp)** | Định hướng đồ án tốt nghiệp | Đánh giá/bổ sung gọi nhóm (SFU nếu cần), E2EE cho *Secret Chat*, Desktop Tauri, độ tin cậy cao và nghiên cứu các hướng *Experimental*. |
+
+---
+
+## 8. Định hướng lưu trữ dữ liệu (Phân tích ở mức R1)
+
+Đề bài yêu cầu *"Lưu trữ tin nhắn (Message Logs): MongoDB (NoSQL)"* và *"Lưu lịch sử chat vào CSDL"*, trong khi định hướng sản phẩm có *Local-first*. **Hai khái niệm này không loại trừ nhau.** Quyết định kiến trúc chính thức sẽ được lập bằng ADR ở R4; ở R1 chỉ phân tích 3 hướng để làm đầu vào cho R2–R4:
+
+| Phương án | Mô tả cấp cao | Đáp ứng đề bài & Rubric | Trải nghiệm & Đa thiết bị | Bảo mật & Độ phức tạp | Rủi ro chính |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Server-centric (MongoDB)** | MongoDB là nguồn sự thật duy nhất lưu tài khoản, quan hệ và toàn bộ Message Logs; client đọc qua API/Socket. | **Cao** — khớp nguyên văn đề bài & tiêu chí #4, #7, #8. | Dễ mở lịch sử trên thiết bị mới; phụ thuộc mạng khi xem tin chưa cache. | Độ phức tạp **thấp**, phù hợp nhóm 2 người trong học kỳ. | Chưa thể hiện được điểm khác biệt *Local-first*. |
+| **2. Hybrid: MongoDB + Local-first** | MongoDB vẫn lưu bền vững Message Logs; thiết bị duy trì bản sao Local DB + outbox để hiển thị tức thì, hỗ trợ offline và đồng bộ. | **Cao** — vừa đáp ứng đề bài vừa giữ được *Local-first*. | **Tốt nhất:** mở lịch sử nhanh, hỗ trợ offline & đồng bộ đa thiết bị thuận lợi. | Độ phức tạp **trung bình** (cần cơ chế ID, cursor, chống trùng và xung đột). | Phải thiết kế rõ nguồn sự thật khi xung đột; cần PoC ở R6. |
+| **3. Local-first thuần (Server chỉ relay tạm)** | Local DB là kho lâu dài duy nhất; server chỉ giữ tạm bản tin đã mã hóa tới khi nhận ACK/hết hạn TTL. | **Rủi ro cao** — có thể bị đánh giá chưa đáp ứng yêu cầu *"lưu Message Logs vào MongoDB"*. | Quyền riêng tư dữ liệu trên server cao; khôi phục thiết bị mới phức tạp. | Độ phức tạp **cao** (ACK theo thiết bị, relay bền vững, khôi phục & mất dữ liệu). | Lệch kỳ vọng giảng viên nếu không được chấp thuận trước bằng văn bản. |
+
+**Hướng ưu tiên nghiên cứu (Proposed — chưa phải ADR):** Ưu tiên khảo sát **Phương án 2 (Hybrid: MongoDB + Local-first)** theo lộ trình tăng dần — hoàn thiện lưu trữ chuẩn trên MongoDB ở Core Level 1, sau đó bổ sung lớp Local DB + outbox ở tầng *Extended* nếu đủ thời gian và PoC đạt.
+
+---
+
+## 9. Tiêu chí thành công
+
+### 9.1. Tiêu chí thành công trong môn học (`Confirmed` — theo đề bài)
+| Hạng mục đánh giá | Tỷ trọng | Kỳ vọng |
+| :--- | :---: | :--- |
+| Chức năng | `30%` | Hoàn thiện ổn định đến hết Level 2 |
+| Kỹ thuật Backend | `20%` | Code module hóa, WebRTC (Level 3), Scaling/Redis (Level 4) |
+| Frontend & UX | `20%` | Giao diện chat hiện đại, phản hồi nhanh, không giật lag |
+| Docker & Triển khai | `15%` | Container chuẩn, `docker-compose.yml` đầy đủ, chạy bằng 1 lệnh |
+| Báo cáo & Video | `15%` | Sơ đồ Socket/WebRTC, ảnh log ≥2 container, ERD/Schema, video demo đạt chuẩn |
+
+### 9.2. Tiêu chí thành công dài hạn của sản phẩm (`Proposed` — cần định lượng ở R3/R6)
+1. **System Capacity:** kiểm thử được khả năng đáp ứng tải cao trong môi trường có ghi rõ cấu hình và giới hạn.
+2. **High Availability:** khi dừng một Backend instance, Nginx chuyển hướng request mới sang instance còn hoạt động.
+3. **Message Reliability:** không mất tin nhắn đã xác nhận tiếp nhận bền vững trong các kịch bản lỗi nằm trong phạm vi thiết kế.
+4. **Multi-device Sync:** đồng bộ tin nhắn nhất quán giữa nhiều thiết bị hợp lệ của cùng một tài khoản.
+5. **Offline Messaging:** thiết bị tạm offline nhận lại tin nhắn khi kết nối lại theo cơ chế đồng bộ đã chọn.
+6. **Communication Quality:** gọi 1-1 ổn định; gọi nhóm (nếu triển khai) có số liệu giới hạn luồng media thực tế.
+7. **Security & Privacy:** ngăn truy cập trái phép ở Backend; bảo vệ phiên, dữ liệu truyền tải và bản sao lưu.
+8. **Data Recovery:** khôi phục lịch sử/media minh bạch từ thiết bị nguồn hoặc bản sao lưu hợp lệ.
+9. **Observability:** có log và theo dõi trạng thái dịch vụ để chẩn đoán lỗi.
+
+---
+
+## 10. Giả định, ràng buộc và câu hỏi mở
+
+- **Giả định:** Hai thành viên làm việc toàn diện theo mô hình Pair Governance (`R0-GOV-01`); kết quả PoC ở R6 là căn cứ chốt các quyết định kỹ thuật có rủi ro.
+- **Ràng buộc:** 2 thành viên, định hướng chi phí **0 đồng / không nhập thẻ**, thời hạn môn học tới `12/03/2027` (khóa Git `13/03/2027`).
+- **Câu hỏi mở cần chốt ở R2–R4:**
+  - Chốt phương án lưu trữ (1, 2 hay 3 ở mục 8) và lập ADR.
+  - Xác định nền tảng client cuối cùng (Web/PWA là chính hay kèm Desktop Tauri).
+  - Xác định các giới hạn sản phẩm/kỹ thuật (xem danh sách thông số đề xuất tại [project-scope.md](./project-scope.md)).
+  - Chốt màu thương hiệu chính (`#FFAE0C` Gold vs tông Indigo Violet minh họa).
+  - Xác định có đưa `Device Drop` và *Drive Backup* vào phạm vi nộp môn học hay để sau.
+
+---
+
+## 11. Lịch sử phiên bản
+
+| Phiên bản | Ngày | Tác giả | Tóm tắt thay đổi |
+| :--- | :--- | :--- | :--- |
+| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — cần họp chốt)* | Hợp nhất chiều sâu sản phẩm & năng lực học thuật của bản `1.0.0` với cấu trúc nguồn gốc chính xác của bản `1.1.0`; bổ sung phân tích 3 phương án MongoDB vs Local-first. |
+| `1.1.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài)* | Điều chỉnh bám sát đề bài `.docx` và rubric `.xlsx`, tách 4 tầng `Core/Extended/Advanced/Experimental`. |
+| `1.0.0` | `2026-12-27` | Nguyễn Văn Tài | Bản nền tầm nhìn ban đầu (commit `aec8f36`). |
