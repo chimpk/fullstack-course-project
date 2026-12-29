@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | Mã tài liệu | `R1-ROAD-01` |
-| Trạng thái | `Draft` *(Trần Ngọc Tấn sửa dựa trên bản gốc của Nguyễn Văn Tài — cần họp nhóm chốt)* |
+| Trạng thái | `Reviewed` *(đã review & chốt — Trần Ngọc Tấn chỉnh sửa dựa trên bản gốc của Nguyễn Văn Tài)* |
 | Phiên bản | `1.2.0` |
 | Ngày tạo | `2026-12-27` |
 | Owner | Chung *(Trần Ngọc Tấn & Nguyễn Văn Tài)* |
@@ -177,6 +177,6 @@ Danh sách **6 sản phẩm bàn giao bắt buộc** và **các quy định đi�
 
 | Phiên bản | Ngày | Tác giả | Tóm tắt thay đổi |
 | :--- | :--- | :--- | :--- |
-| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — cần họp chốt)* | Tích hợp 3 trục phân loại (Level / Tầng / Mốc) kèm bảng ánh xạ; mô tả đủ 10 trường cho `M1`–`M4`; khôi phục nguyên tắc xuyên suốt, ma trận Module × Level, Quality Gates, chỉ tiêu cần định lượng, danh sách PoC và phương án giảm phạm vi. |
+| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — đã review)* | Tích hợp 3 trục phân loại (Level / Tầng / Mốc) kèm bảng ánh xạ; mô tả đủ 10 trường cho `M1`–`M4`; khôi phục nguyên tắc xuyên suốt, ma trận Module × Level, Quality Gates, chỉ tiêu cần định lượng, danh sách PoC và phương án giảm phạm vi. |
 | `1.1.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài)* | Điều chỉnh bám sát 4 level của Đề tài 2 và mốc thời gian `team-info.md`. |
 | `1.0.0` | `2026-12-27` | Nguyễn Văn Tài | Bản lộ trình ban đầu (commit `aec8f36`). |

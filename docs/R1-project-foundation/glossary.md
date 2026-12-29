@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | Mã tài liệu | `R1-GLOS-01` |
-| Trạng thái | `Draft` *(Trần Ngọc Tấn sửa dựa trên bản gốc của Nguyễn Văn Tài — cần họp nhóm chốt)* |
+| Trạng thái | `Reviewed` *(đã review & chốt — Trần Ngọc Tấn chỉnh sửa dựa trên bản gốc của Nguyễn Văn Tài)* |
 | Phiên bản | `1.2.0` |
 | Ngày tạo | `2026-12-27` |
 | Owner | Trần Ngọc Tấn *(A — Product, Analysis & Frontend)* |
@@ -194,6 +194,6 @@ Thống nhất cách hiểu và cách dùng thuật ngữ trong tài liệu, API
 
 | Phiên bản | Ngày | Tác giả | Tóm tắt thay đổi |
 | :--- | :--- | :--- | :--- |
-| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — cần họp chốt)* | Hợp nhất đầy đủ 10 nhóm thuật ngữ theo chuẩn 4 cột (`Thuật ngữ · Tên tiếng Việt · Định nghĩa · Ghi chú áp dụng`); bổ sung bảng phân biệt 14 cặp/nhóm khái niệm dễ nhầm; tách rõ định nghĩa kỹ thuật chung khỏi giả định thiết kế riêng. |
+| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — đã review)* | Hợp nhất đầy đủ 10 nhóm thuật ngữ theo chuẩn 4 cột (`Thuật ngữ · Tên tiếng Việt · Định nghĩa · Ghi chú áp dụng`); bổ sung bảng phân biệt 14 cặp/nhóm khái niệm dễ nhầm; tách rõ định nghĩa kỹ thuật chung khỏi giả định thiết kế riêng. |
 | `1.1.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài)* | Chuẩn hóa thuật ngữ bám sát đề bài gốc, gỡ gắn cứng số liệu chưa xác minh. |
 | `1.0.0` | `2026-12-27` | Nguyễn Văn Tài | Bảng thuật ngữ ban đầu (commit `aec8f36`). |

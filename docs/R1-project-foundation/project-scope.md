@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | Mã tài liệu | `R1-SCOPE-01` |
-| Trạng thái | `Draft` *(Trần Ngọc Tấn biên soạn/chỉnh sửa trong đợt rà soát từ bộ R1 của Nguyễn Văn Tài — cần họp nhóm chốt)* |
+| Trạng thái | `Reviewed` *(đã review & chốt — Trần Ngọc Tấn biên soạn/chỉnh sửa từ bộ R1 của Nguyễn Văn Tài)* |
 | Phiên bản | `0.3.0` |
 | Ngày tạo | `2026-12-28` |
 | Owner | Chung *(Trần Ngọc Tấn & Nguyễn Văn Tài)* |
@@ -170,6 +170,6 @@ Nguồn: [`Bang danh gia DA Full-Stack.xlsx`](../../Bang%20danh%20gia%20DA%20Ful
 
 | Phiên bản | Ngày | Tác giả | Tóm tắt thay đổi |
 | :--- | :--- | :--- | :--- |
-| `0.3.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bộ R1 của Nguyễn Văn Tài — cần họp chốt)* | Hoàn thiện thành tài liệu Scope chính thức (`Draft`): bổ sung phân định nguồn gốc/mốc, đánh giá lại 9 thông số kỹ thuật đề xuất, bảng đối chiếu đầy đủ 20 tiêu chí rubric và bảng mâu thuẫn giữa DOCX/XLSX/HTML/R0. |
+| `0.3.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bộ R1 của Nguyễn Văn Tài — đã review)* | Hoàn thiện thành tài liệu Scope chính thức (`Reviewed`): bổ sung phân định nguồn gốc/mốc, đánh giá lại 9 thông số kỹ thuật đề xuất, bảng đối chiếu đầy đủ 20 tiêu chí rubric và bảng mâu thuẫn giữa DOCX/XLSX/HTML/R0. |
 | `0.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bộ R1 của Nguyễn Văn Tài)* | Đối chiếu đề bài `.docx` và rubric `.xlsx`, bổ sung deliverables và điểm trừ chính thức. |
 | `0.1.0` | `2026-12-28` | Trần Ngọc Tấn | Bản nháp đầu tiên (file cũ 0 byte). |

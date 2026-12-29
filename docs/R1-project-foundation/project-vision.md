@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | Mã tài liệu | `R1-VIS-01` |
-| Trạng thái | `Draft` *(Trần Ngọc Tấn sửa dựa trên bản gốc của Nguyễn Văn Tài — cần họp nhóm chốt)* |
+| Trạng thái | `Reviewed` *(đã review & chốt — Trần Ngọc Tấn chỉnh sửa dựa trên bản gốc của Nguyễn Văn Tài)* |
 | Phiên bản | `1.2.0` |
 | Ngày tạo | `2026-12-27` |
 | Owner | Trần Ngọc Tấn *(A — Product, Analysis & Frontend)* |
@@ -166,6 +166,6 @@ Dự án hướng đến thực hành và chứng minh 10 năng lực cốt lõi
 
 | Phiên bản | Ngày | Tác giả | Tóm tắt thay đổi |
 | :--- | :--- | :--- | :--- |
-| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — cần họp chốt)* | Hợp nhất chiều sâu sản phẩm & năng lực học thuật của bản `1.0.0` với cấu trúc nguồn gốc chính xác của bản `1.1.0`; bổ sung phân tích 3 phương án MongoDB vs Local-first. |
+| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — đã review)* | Hợp nhất chiều sâu sản phẩm & năng lực học thuật của bản `1.0.0` với cấu trúc nguồn gốc chính xác của bản `1.1.0`; bổ sung phân tích 3 phương án MongoDB vs Local-first. |
 | `1.1.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài)* | Điều chỉnh bám sát đề bài `.docx` và rubric `.xlsx`, tách 4 tầng `Core/Extended/Advanced/Experimental`. |
 | `1.0.0` | `2026-12-27` | Nguyễn Văn Tài | Bản nền tầm nhìn ban đầu (commit `aec8f36`). |

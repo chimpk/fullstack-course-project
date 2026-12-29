@@ -3,8 +3,8 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | Mã tài liệu | `R1-FEAT-01` |
-| Trạng thái | `Draft` *(Trần Ngọc Tấn sửa dựa trên bản gốc của Nguyễn Văn Tài — cần họp nhóm chốt)* |
-| Phiên bản | `1.2.0` |
+| Trạng thái | `Reviewed` *(đã review & chốt — Trần Ngọc Tấn chỉnh sửa dựa trên bản gốc của Nguyễn Văn Tài)* |
+| Phiên bản | `1.2.1` |
 | Ngày tạo | `2026-12-27` |
 | Owner | Chung *(Trần Ngọc Tấn & Nguyễn Văn Tài)* |
 | Reviewer | Chung *(kiểm chéo theo [governance.md](../R0-foundation/governance.md))* |
@@ -43,26 +43,32 @@
 | `GROUP` | Nhóm trò chuyện | 8 | `Must` | Core (L2) | Đề bài L2, Rubric #5 |
 | `MEDIA` | Ảnh, video và tệp | 10 | `Must` *(ảnh/file + preview)* | Core (L2) / Extended | Đề bài L2, Rubric #5, #14 |
 | `RTC` | Giao tiếp thời gian thực | 7 | `Must` | Core (L1–L4) | Đề bài L1–L4, Rubric #6, #9 |
-| `SEARCH` | Tìm kiếm | 6 | `Should` *(tìm user là Must qua `CONTACT-01`)* | Core / Extended | Đề bài L1 (user), Extended |
-| `CALL` | Gọi thoại và video | 10 | `Must` *(1-1 WebRTC)* | Core (L3) / Advanced | Đề bài L3, Rubric #14 |
+| `SEARCH` | Tìm kiếm | 6 | `Must` | Core / Extended | Đề bài L1 (user), Extended |
+| `CALL` | Gọi thoại và video | 10 | `Must` *(10/10 ID)* | Core (L3) / Advanced | Đề bài L3, Rubric #14 |
 | `PRIVACY` | Quyền riêng tư & bảo mật *(prefix `PRIV`)* | 7 | `Must` *(phân quyền Backend)* | Core / Advanced | Derived, Security |
-| `ADMIN` | Quản trị hệ thống | 5 | `Could` | Ngoài yêu cầu chính | Không yêu cầu trong Đề tài 2 |
+| `ADMIN` | Quản trị hệ thống | 5 | `Must` | Ngoài yêu cầu chính | Không yêu cầu trong Đề tài 2 |
 | `AI` | Tính năng AI & thử nghiệm | 4 | `Could` | Experimental | `yumo-cau-hinh-tham-khao.html` |
-| `SETTINGS` | Cài đặt | 6 | `Should` | Core *(cơ bản)* / Extended | Derived |
-| `DEVICE` | Quản lý thiết bị & đồng bộ | 10 | `Should` | Extended | *Local-first*, đa thiết bị |
-| `NOTI` | Thông báo | 7 | `Should` | Core *(in-app)* / Extended | Derived, Web Push |
-| `INFRA` | Hạ tầng, lưu trữ, scaling & vận hành | 8 | `Must` *(trừ queue optional)* | Core (L4) | Đề bài L4, Rubric #7–#8, #15–#17, #19 |
+| `SETTINGS` | Cài đặt | 6 | `Must` | Core *(cơ bản)* / Extended | Derived |
+| `DEVICE` | Quản lý thiết bị & đồng bộ | 10 | `Must` | Extended | *Local-first*, đa thiết bị |
+| `NOTI` | Thông báo | 7 | `Must` | Core *(in-app)* / Extended | Derived, Web Push |
+| `INFRA` | Hạ tầng, lưu trữ, scaling & vận hành | 8 | `Must` *(kể cả queue)* | Core (L4) | Đề bài L4, Rubric #7–#8, #15–#17, #19 |
 | **Tổng** | **16 module + `INFRA`** | **125** | — | — | — |
 
 ### 2.1. Tổng hợp phân bổ MoSCoW cấp chức năng (v1.0)
 
 | Mức MoSCoW | Số lượng | Tỷ lệ | Ý nghĩa chính |
 | :--- |---:|---:| :--- |
-| `Must` | 55 | 44,0% | Cốt lõi Level 1–4, yêu cầu rubric và điều kiện vận hành tối thiểu |
-| `Should` | 32 | 25,6% | Nâng trải nghiệm, *Local-first* cơ bản, tìm kiếm, cài đặt, thông báo |
-| `Could` | 24 | 19,2% | Mở rộng tốt nghiệp (`M3`), *Advanced* và *Experimental* (`M4`) |
-| `Won't` | 14 | 11,2% | Chủ động loại khỏi phạm vi v1.0 |
-| **Tổng** | **125** | **100,0%** | Kiểm tra nhất quán tự động với các bảng mục 3 |
+| `Must` | 107 | 85,6% | Đề xuất hiện tại *(gồm cả `AUTH-07` với lưu ý Google là `Could`, và 25 ID đang ở mốc `M3`/`M4`)* |
+| `Should` | 0 | 0,0% | Hiện không còn ID nào ở mức `Should` sau đợt điều chỉnh đề xuất |
+| `Could` | 7 | 5,6% | `CONTACT-07`, `MSG-11`, `MEDIA-10`, `PRIV-07`, `AI-01`, `DEVICE-05`, `NOTI-05` |
+| `Won't` | 11 | 8,8% | Chủ động loại khỏi phạm vi v1.0 |
+| **Tổng** | **125** | **100,0%** | Kiểm tra khớp từng dòng với các bảng mục 3 |
+
+> [!NOTE]
+> **Tổng kết MoSCoW (`v1.2.1` — đã review & chốt):** `107 Must` (85,6%) · `0 Should` (0,0%) · `7 Could` (5,6%) · `11 Won't` (8,8%).
+> - `AUTH-07` thuộc nhóm `Must` (riêng tùy chọn đăng nhập Google là `Could`).
+> - `ADMIN-01..04` và `INFRA-05` (*Message Queue*) được chốt ở mức `Must`.
+> - 25 ID `Must` giữ mốc triển khai ở `M3`/`M4` (`M1`–`M4` thể hiện thứ tự bàn giao): `CONV-06`, `MSG-07`, `MSG-08`, `MSG-10`, `GROUP-07`, `MEDIA-04`, `MEDIA-05`, `MEDIA-06`, `CALL-08`, `CALL-09`, `CALL-10`, `ADMIN-01`, `ADMIN-02`, `ADMIN-03`, `SETTINGS-02`, `SETTINGS-05`, `DEVICE-02`, `DEVICE-03`, `DEVICE-04`, `DEVICE-06`, `DEVICE-07`, `DEVICE-08`, `DEVICE-09`, `NOTI-06`, `INFRA-08`.
 
 ---
 
@@ -76,9 +82,9 @@
 | `AUTH-02` | Đăng nhập bằng thông tin tài khoản | `Must` | M1 | `Assignment` | `Confirmed` |
 | `AUTH-03` | Cấp và xác thực JWT cho API/socket được bảo vệ | `Must` | M1 | `Assignment` | `Confirmed` |
 | `AUTH-04` | Đăng xuất và thu hồi phiên phù hợp | `Must` | M1 | `Derived` | `Proposed` |
-| `AUTH-05` | Quản lý phiên và thiết bị đăng nhập | `Should` | M2 | `Product` | `Proposed` |
-| `AUTH-06` | Đổi mật khẩu / khôi phục tài khoản *(email/SMTP)* | `Should` | M2 | `Derived` | `Open Question` |
-| `AUTH-07` | Xác minh email/SĐT hoặc đăng nhập Google *(Rubric #1)* | `Could` | M2 | `Rubric` | `Open Question` |
+| `AUTH-05` | Quản lý phiên và thiết bị đăng nhập | `Must` | M2 | `Product` | `Proposed` |
+| `AUTH-06` | Đổi mật khẩu / khôi phục tài khoản *(email/SMTP)* | `Must` | M2 | `Derived` | `Open Question` |
+| `AUTH-07` | Xác minh email (hoặc đăng nhập Google) *(Rubric #1)* | `Must` (Google `Could`) | M2 | `Rubric` | `Open Question` |
 
 ### 3.2. USER — Hồ sơ người dùng (`Must` cơ bản)
 
@@ -86,8 +92,8 @@
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `USER-01` | Xem hồ sơ người dùng | `Must` | M1 | `Derived` | `Proposed` |
 | `USER-02` | Cập nhật tên hiển thị và thông tin giới thiệu cơ bản | `Must` | M1 | `Derived` | `Proposed` |
-| `USER-03` | Thêm / thay đổi ảnh đại diện | `Should` | M2 | `Product` | `Proposed` |
-| `USER-04` | Hiển thị trạng thái hoạt động theo quyền riêng tư | `Should` | M2 | `Product` | `Proposed` |
+| `USER-03` | Thêm / thay đổi ảnh đại diện | `Must` | M2 | `Product` | `Proposed` |
+| `USER-04` | Hiển thị trạng thái hoạt động theo quyền riêng tư | `Must` | M2 | `Product` | `Proposed` |
 | `USER-05` | Tùy biến hồ sơ nâng cao | `Won't` | M4 | `Product` | `Proposed` |
 
 ### 3.3. CONTACT — Bạn bè và danh bạ (`Must`)
@@ -98,9 +104,9 @@
 | `CONTACT-02` | Gửi lời mời kết bạn | `Must` | M1 | `Assignment` | `Confirmed` |
 | `CONTACT-03` | Chấp nhận / từ chối lời mời kết bạn | `Must` | M1 | `Assignment` | `Confirmed` |
 | `CONTACT-04` | Xem danh sách bạn bè | `Must` | M1 | `Assignment` | `Confirmed` |
-| `CONTACT-05` | Xóa bạn | `Should` | M2 | `Derived` | `Proposed` |
-| `CONTACT-06` | Chặn / bỏ chặn người dùng | `Should` | M2 | `Derived` | `Proposed` |
-| `CONTACT-07` | Gợi ý bạn bè tự động / thông minh | `Won't` | M4 | `Product` | `Proposed` |
+| `CONTACT-05` | Xóa bạn | `Must` | M2 | `Derived` | `Proposed` |
+| `CONTACT-06` | Chặn / bỏ chặn người dùng | `Must` | M2 | `Derived` | `Proposed` |
+| `CONTACT-07` | Gợi ý bạn bè tự động / thông minh | `Could` | M4 | `Product` | `Proposed` |
 
 ### 3.4. CONV — Cuộc trò chuyện (`Must`)
 
@@ -111,7 +117,7 @@
 | `CONV-03` | Mở lại hội thoại và tải lịch sử đã lưu | `Must` | M1 | `Assignment` | `Confirmed` |
 | `CONV-04` | Mở hội thoại nhóm mà người dùng là thành viên | `Must` | M1 | `Assignment` | `Confirmed` |
 | `CONV-05` | Xem thông tin và danh sách thành viên nhóm | `Must` | M1 | `Derived` | `Proposed` |
-| `CONV-06` | Ghim / lưu trữ / tắt tiếng hội thoại | `Could` | M3 | `Product` | `Proposed` |
+| `CONV-06` | Ghim / lưu trữ / tắt tiếng hội thoại | `Must` | M3 | `Product` | `Proposed` |
 
 ### 3.5. MSG — Tin nhắn (`Must`)
 
@@ -123,11 +129,11 @@
 | `MSG-04` | Tải lại lịch sử khi mở lại hội thoại | `Must` | M1 | `Assignment` | `Confirmed` |
 | `MSG-05` | Hiển thị trạng thái **Đã gửi** (*Sent*) | `Must` | M1 | `Assignment` | `Confirmed` |
 | `MSG-06` | Hiển thị trạng thái **Đã xem** (*Seen*) *(mở rộng thêm Đã nhận/Delivered)* | `Must` | M1 | `Assignment` | `Confirmed` |
-| `MSG-07` | Đồng bộ tin nhắn giữa nhiều thiết bị của cùng tài khoản | `Should` | M3 | `Product` | `Proposed` |
-| `MSG-08` | Giữ tạm tin nhắn cho thiết bị offline và giao lại khi kết nối lại | `Should` | M3 | `Product` | `Proposed` |
+| `MSG-07` | Đồng bộ tin nhắn giữa nhiều thiết bị của cùng tài khoản | `Must` | M3 | `Product` | `Proposed` |
+| `MSG-08` | Giữ tạm tin nhắn cho thiết bị offline và giao lại khi kết nối lại | `Must` | M3 | `Product` | `Proposed` |
 | `MSG-09` | ID tin nhắn duy nhất, retry và chống trùng (*idempotency*) | `Must` | M1 | `Derived` | `Proposed` |
-| `MSG-10` | Chỉnh sửa, thu hồi, trả lời, thả cảm xúc | `Could` | M3 | `Product` | `Proposed` |
-| `MSG-11` | Tin nhắn hẹn giờ / hiệu ứng nâng cao | `Won't` | M4 | `Product` | `Proposed` |
+| `MSG-10` | Chỉnh sửa, thu hồi, trả lời, thả cảm xúc | `Must` | M3 | `Product` | `Proposed` |
+| `MSG-11` | Tin nhắn hẹn giờ / hiệu ứng nâng cao | `Could` | M4 | `Product` | `Proposed` |
 | `MSG-12` | Hiển thị định dạng chuẩn **Markdown** (code block, in đậm, danh sách) *(mới)* | `Must` | M2 | `Rubric` | `Proposed` |
 
 ### 3.6. GROUP — Nhóm trò chuyện (`Must`)
@@ -139,8 +145,8 @@
 | `GROUP-03` | Xóa thành viên theo quyền | `Must` | M1 | `Assignment` | `Confirmed` |
 | `GROUP-04` | Rời nhóm | `Must` | M1 | `Assignment` | `Confirmed` |
 | `GROUP-05` | Giải tán nhóm (**chỉ trưởng nhóm**) | `Must` | M1 | `Assignment` | `Confirmed` |
-| `GROUP-06` | Quản lý vai trò trưởng nhóm / quản trị viên cơ bản | `Should` | M2 | `Derived` | `Proposed` |
-| `GROUP-07` | Giới hạn số thành viên mỗi nhóm *(giá trị đề xuất: 20)* | `Could` | M3 | `Product` | `[unverified]` |
+| `GROUP-06` | Quản lý vai trò trưởng nhóm / quản trị viên cơ bản | `Must` | M2 | `Derived` | `Proposed` |
+| `GROUP-07` | Giới hạn số thành viên mỗi nhóm *(giá trị đề xuất: 20)* | `Must` | M3 | `Product` | `[unverified]` |
 | `GROUP-08` | Cộng đồng / phòng công khai quy mô lớn (*Community*) | `Won't` | M3 | `Reference` | `Proposed` |
 
 ### 3.7. MEDIA — Ảnh, video và tệp (`Must` cơ bản)
@@ -150,13 +156,13 @@
 | `MEDIA-01` | Chọn và gửi hình ảnh trong khung chat | `Must` | M1 | `Assignment` | `Confirmed` |
 | `MEDIA-02` | Xem trước (*preview*) hình ảnh trước khi gửi | `Must` | M1 | `Assignment` | `Confirmed` |
 | `MEDIA-03` | Gửi tệp đính kèm trong hội thoại | `Must` | M1 | `Assignment` | `Confirmed` |
-| `MEDIA-04` | Gửi video trong hội thoại | `Could` | M3 | `Product` | `Proposed` |
-| `MEDIA-05` | Lưu media cục bộ trên thiết bị người dùng | `Should` | M3 | `Product` | `Proposed` |
-| `MEDIA-06` | Sao lưu tùy chọn lên Google Drive cá nhân (*Drive Backup*) | `Could` | M3 | `Reference` | `Proposed` |
+| `MEDIA-04` | Gửi video trong hội thoại | `Must` | M3 | `Product` | `Proposed` |
+| `MEDIA-05` | Lưu media cục bộ trên thiết bị người dùng | `Must` | M3 | `Product` | `Proposed` |
+| `MEDIA-06` | Sao lưu tùy chọn lên Google Drive cá nhân (*Drive Backup*) | `Must` | M3 | `Reference` | `Proposed` |
 | `MEDIA-07` | Cơ chế truyền media cho người nhận *(tách biệt với Drive Backup)* | `Must` | M1 | `Derived` | `Open Question` |
-| `MEDIA-08` | Nén / chuyển mã media bất đồng bộ qua hàng đợi | `Could` | M2 | `Assignment` | `Proposed` |
+| `MEDIA-08` | Nén / chuyển mã media bất đồng bộ qua hàng đợi | `Must` | M2 | `Assignment` | `Proposed` |
 | `MEDIA-09` | Kho media tập trung lâu dài phía Yumo *(đối chiếu với Local-first)* | `Won't` | M3 | `Research` | `Open Question` |
-| `MEDIA-10` | **Device Drop** — ghép thiết bị & truyền tệp trực tiếp P2P *(mới)* | `Should` | M3 | `Reference` | `Proposed` |
+| `MEDIA-10` | **Device Drop** — ghép thiết bị & truyền tệp trực tiếp P2P *(mới)* | `Could` | M3 | `Reference` | `Proposed` |
 
 ### 3.8. RTC — Giao tiếp thời gian thực (`Must`)
 
@@ -170,54 +176,54 @@
 | `RTC-06` | Đồng bộ sự kiện xuyên nhiều Backend instance qua **Redis Adapter/Pub/Sub** | `Must` | M2 | `Assignment` | `Confirmed` |
 | `RTC-07` | Tối ưu cache profile/danh sách bạn bè phục vụ luồng realtime | `Must` | M2 | `Assignment` | `Confirmed` |
 
-### 3.9. SEARCH — Tìm kiếm (`Should`)
+### 3.9. SEARCH — Tìm kiếm (`Must`)
 
 | ID | Chức năng | MoSCoW | Mốc | Nguồn gốc | Trạng thái |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `SEARCH-01` | Tìm người dùng theo tên/email *(liên kết `CONTACT-01`)* | `Must` | M1 | `Assignment` | `Confirmed` |
-| `SEARCH-02` | Tìm trong danh sách bạn bè | `Should` | M2 | `Derived` | `Proposed` |
-| `SEARCH-03` | Tìm nhóm mà người dùng có quyền truy cập | `Should` | M2 | `Derived` | `Proposed` |
-| `SEARCH-04` | Tìm hội thoại theo tên/từ khóa | `Should` | M2 | `Derived` | `Proposed` |
-| `SEARCH-05` | Tìm nội dung tin nhắn (MongoDB text index / SQLite FTS5) | `Should` | M2 | `Reference` | `Proposed` |
+| `SEARCH-02` | Tìm trong danh sách bạn bè | `Must` | M2 | `Derived` | `Proposed` |
+| `SEARCH-03` | Tìm nhóm mà người dùng có quyền truy cập | `Must` | M2 | `Derived` | `Proposed` |
+| `SEARCH-04` | Tìm hội thoại theo tên/từ khóa | `Must` | M2 | `Derived` | `Proposed` |
+| `SEARCH-05` | Tìm nội dung tin nhắn (MongoDB text index / SQLite FTS5) | `Must` | M2 | `Reference` | `Proposed` |
 | `SEARCH-06` | Tìm toàn bộ lịch sử trên server khi dữ liệu chỉ lưu cục bộ | `Won't` | M3 | `Research` | `Proposed` |
 
-### 3.10. CALL — Gọi thoại và video (`Must` cho 1-1)
+### 3.10. CALL — Gọi thoại và video (`Must`)
 
 | ID | Chức năng | MoSCoW | Mốc | Nguồn gốc | Trạng thái |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `CALL-01` | Signaling / handshake thiết lập kết nối WebRTC | `Must` | M2 | `Assignment` | `Confirmed` |
 | `CALL-02` | Gọi video 1-1 (WebRTC Peer-to-Peer) | `Must` | M2 | `Assignment` | `Confirmed` |
-| `CALL-03` | Gọi thoại 1-1 (Audio Call) | `Should` | M2 | `Derived` | `Proposed` |
+| `CALL-03` | Gọi thoại 1-1 (Audio Call) | `Must` | M2 | `Derived` | `Proposed` |
 | `CALL-04` | Bật / tắt micro trong cuộc gọi | `Must` | M2 | `Assignment` | `Confirmed` |
 | `CALL-05` | Bật / tắt camera trong cuộc gọi video | `Must` | M2 | `Assignment` | `Confirmed` |
 | `CALL-06` | Kết thúc cuộc gọi và giải phóng tài nguyên | `Must` | M2 | `Assignment` | `Confirmed` |
 | `CALL-07` | Giao diện cuộc gọi đến (**Ringing popup**), chấp nhận / từ chối | `Must` | M2 | `Assignment` | `Confirmed` |
-| `CALL-08` | Phòng thoại nhóm và thông báo/kêu gọi thành viên | `Could` | M3 | `Reference` | `Proposed` |
-| `CALL-09` | Gọi video nhóm (đánh giá P2P vs SFU/LiveKit/mediasoup) | `Could` | M3 | `Reference` | `Research` |
-| `CALL-10` | Chia sẻ màn hình / ghi âm / ghi hình cuộc gọi | `Won't` | M4 | `Product` | `Proposed` |
+| `CALL-08` | Phòng thoại nhóm và thông báo/kêu gọi thành viên | `Must` | M3 | `Reference` | `Proposed` |
+| `CALL-09` | Gọi video nhóm (đánh giá P2P vs SFU/LiveKit/mediasoup) | `Must` | M3 | `Reference` | `Research` |
+| `CALL-10` | Chia sẻ màn hình | `Must` | M4 | `Product` | `Proposed` |
 
 ### 3.11. PRIVACY — Quyền riêng tư & bảo mật (`Must` phân quyền, prefix `PRIV`)
 
 | ID | Chức năng | MoSCoW | Mốc | Nguồn gốc | Trạng thái |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `PRIV-01` | Xác thực quyền truy cập ở Backend trên mọi API/socket | `Must` | M1 | `Derived` | `Proposed` |
-| `PRIV-02` | Áp dụng quy tắc chặn người dùng khi liên hệ | `Should` | M2 | `Derived` | `Proposed` |
+| `PRIV-02` | Áp dụng quy tắc chặn người dùng khi liên hệ | `Must` | M2 | `Derived` | `Proposed` |
 | `PRIV-03` | Kiểm tra quyền xem hội thoại, gửi tin, quản lý nhóm và gọi | `Must` | M1 | `Derived` | `Proposed` |
-| `PRIV-04` | Bảo vệ kết nối truyền tải (HTTPS/WSS khi triển khai thực tế) | `Should` | M2 | `Derived` | `Proposed` |
+| `PRIV-04` | Bảo vệ kết nối truyền tải (HTTPS/WSS khi triển khai thực tế) | `Must` | M2 | `Derived` | `Proposed` |
 | `PRIV-05` | Bảo vệ dữ liệu nhạy cảm, validate đầu vào, chống XSS (kể cả Markdown) | `Must` | M1 | `Derived` | `Proposed` |
-| `PRIV-06` | Thu hồi phiên / thiết bị đang đăng nhập | `Should` | M2 | `Derived` | `Proposed` |
+| `PRIV-06` | Thu hồi phiên / thiết bị đang đăng nhập | `Must` | M2 | `Derived` | `Proposed` |
 | `PRIV-07` | **E2EE** cho *Secret Chat* (định hướng nâng cao) | `Could` | M3 | `Reference` | `Research` |
 
-### 3.12. ADMIN — Quản trị hệ thống (`Could`)
+### 3.12. ADMIN — Quản trị hệ thống (`Must`)
 
 *Lưu ý:* Đề bài Đề tài 2 **không** yêu cầu trang Admin; chỉ triển khai ở mức rất gọn nếu phục vụ theo dõi vận hành.
 
 | ID | Chức năng | MoSCoW | Mốc | Nguồn gốc | Trạng thái |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `ADMIN-01` | Trang / chức năng quản trị cơ bản | `Could` | M3 | `Product` | `Proposed` |
-| `ADMIN-02` | Xem và quản lý người dùng | `Could` | M3 | `Product` | `Proposed` |
-| `ADMIN-03` | Xử lý báo cáo vi phạm cơ bản | `Could` | M3 | `Product` | `Proposed` |
-| `ADMIN-04` | Xem tình trạng hoạt động hệ thống | `Could` | M2 | `Derived` | `Proposed` |
+| `ADMIN-01` | Trang / chức năng quản trị cơ bản | `Must` | M3 | `Product` | `Proposed` |
+| `ADMIN-02` | Xem và quản lý người dùng | `Must` | M3 | `Product` | `Proposed` |
+| `ADMIN-03` | Xử lý báo cáo vi phạm cơ bản | `Must` | M3 | `Product` | `Proposed` |
+| `ADMIN-04` | Xem tình trạng hoạt động hệ thống | `Must` | M2 | `Derived` | `Proposed` |
 | `ADMIN-05` | Phân tích quản trị nâng cao và dashboard BI | `Won't` | M4 | `Product` | `Proposed` |
 
 ### 3.13. AI — Tính năng AI & thử nghiệm (`Could`)
@@ -231,42 +237,42 @@
 | `AI-03` | **Automation** — quy tắc tự động xử lý tệp *(mới)* | `Won't` | M4 | `Reference` | `Proposed` |
 | `AI-04` | **Mini Apps** — việc cần làm, bình chọn nhanh *(mới)* | `Won't` | M4 | `Reference` | `Proposed` |
 
-### 3.14. SETTINGS — Cài đặt (`Should`)
+### 3.14. SETTINGS — Cài đặt (`Must`)
 
 | ID | Chức năng | MoSCoW | Mốc | Nguồn gốc | Trạng thái |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `SETTINGS-01` | Cài đặt tài khoản cơ bản | `Should` | M2 | `Derived` | `Proposed` |
-| `SETTINGS-02` | Cài đặt giao diện cơ bản (ví dụ sáng/tối) | `Could` | M3 | `Product` | `Proposed` |
-| `SETTINGS-03` | Cài đặt âm thanh / thông báo | `Should` | M2 | `Derived` | `Proposed` |
-| `SETTINGS-04` | Truy cập thiết lập quyền riêng tư | `Should` | M2 | `Derived` | `Proposed` |
-| `SETTINGS-05` | Truy cập và quản lý thiết bị đã đăng nhập | `Should` | M3 | `Product` | `Proposed` |
+| `SETTINGS-01` | Cài đặt tài khoản cơ bản | `Must` | M2 | `Derived` | `Proposed` |
+| `SETTINGS-02` | Cài đặt giao diện cơ bản (ví dụ sáng/tối) | `Must` | M3 | `Product` | `Proposed` |
+| `SETTINGS-03` | Cài đặt âm thanh / thông báo | `Must` | M2 | `Derived` | `Proposed` |
+| `SETTINGS-04` | Truy cập thiết lập quyền riêng tư | `Must` | M2 | `Derived` | `Proposed` |
+| `SETTINGS-05` | Truy cập và quản lý thiết bị đã đăng nhập | `Must` | M3 | `Product` | `Proposed` |
 | `SETTINGS-06` | Chủ đề nâng cao và tùy biến sâu | `Won't` | M4 | `Product` | `Proposed` |
 
-### 3.15. DEVICE — Quản lý thiết bị & đồng bộ (`Should`)
+### 3.15. DEVICE — Quản lý thiết bị & đồng bộ (`Must`)
 
 | ID | Chức năng | MoSCoW | Mốc | Nguồn gốc | Trạng thái |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `DEVICE-01` | Liên kết định danh thiết bị (*Device ID*) với tài khoản | `Should` | M2 | `Product` | `Proposed` |
-| `DEVICE-02` | Giới hạn số thiết bị đồng thời/tài khoản *(đề xuất: 3)* | `Could` | M3 | `Product` | `[unverified]` |
-| `DEVICE-03` | Hiển thị / quản lý danh sách thiết bị đang đăng nhập | `Should` | M3 | `Product` | `Proposed` |
-| `DEVICE-04` | Đồng bộ tin nhắn tới các thiết bị hợp lệ cùng tài khoản | `Should` | M3 | `Product` | `Proposed` |
+| `DEVICE-01` | Liên kết định danh thiết bị (*Device ID*) với tài khoản | `Must` | M2 | `Product` | `Proposed` |
+| `DEVICE-02` | Giới hạn số thiết bị đồng thời/tài khoản *(đề xuất: 3)* | `Must` | M3 | `Product` | `[unverified]` |
+| `DEVICE-03` | Hiển thị / quản lý danh sách thiết bị đang đăng nhập | `Must` | M3 | `Product` | `Proposed` |
+| `DEVICE-04` | Đồng bộ tin nhắn tới các thiết bị hợp lệ cùng tài khoản | `Must` | M3 | `Product` | `Proposed` |
 | `DEVICE-05` | Theo dõi ACK / cursor đồng bộ riêng theo thiết bị | `Could` | M3 | `Derived` | `Research` |
-| `DEVICE-06` | Đồng bộ lại tin còn hạn khi thiết bị offline quay lại | `Should` | M3 | `Product` | `Proposed` |
-| `DEVICE-07` | Khôi phục lịch sử trên thiết bị mới *(cơ chế khóa/PIN là Open Question)* | `Could` | M3 | `Product` | `Open Question` |
-| `DEVICE-08` | Thiết bị chính xác nhận truyền dữ liệu sang thiết bị mới | `Could` | M3 | `Product` | `Open Question` |
-| `DEVICE-09` | Quy trình thu hồi thiết bị cũ khi vượt giới hạn đồng thời | `Could` | M3 | `Derived` | `Open Question` |
+| `DEVICE-06` | Đồng bộ lại tin còn hạn khi thiết bị offline quay lại | `Must` | M3 | `Product` | `Proposed` |
+| `DEVICE-07` | Khôi phục lịch sử trên thiết bị mới *(cơ chế khóa/PIN là Open Question)* | `Must` | M3 | `Product` | `Open Question` |
+| `DEVICE-08` | Thiết bị chính xác nhận truyền dữ liệu sang thiết bị mới | `Must` | M3 | `Product` | `Open Question` |
+| `DEVICE-09` | Quy trình thu hồi thiết bị cũ khi vượt giới hạn đồng thời | `Must` | M3 | `Derived` | `Open Question` |
 | `DEVICE-10` | Khôi phục tự động không cần khóa/xác nhận/backup | `Won't` | M3 | `Product` | `Proposed` |
 
-### 3.16. NOTI — Thông báo (`Should`)
+### 3.16. NOTI — Thông báo (`Must`)
 
 | ID | Chức năng | MoSCoW | Mốc | Nguồn gốc | Trạng thái |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `NOTI-01` | Thông báo tin nhắn mới (in-app) | `Should` | M1 | `Derived` | `Proposed` |
-| `NOTI-02` | Thông báo lời mời kết bạn | `Should` | M1 | `Derived` | `Proposed` |
-| `NOTI-03` | Thông báo sự kiện nhóm | `Should` | M2 | `Derived` | `Proposed` |
+| `NOTI-01` | Thông báo tin nhắn mới (in-app) | `Must` | M1 | `Derived` | `Proposed` |
+| `NOTI-02` | Thông báo lời mời kết bạn | `Must` | M1 | `Derived` | `Proposed` |
+| `NOTI-03` | Thông báo sự kiện nhóm | `Must` | M2 | `Derived` | `Proposed` |
 | `NOTI-04` | Thông báo cuộc gọi đến | `Must` | M2 | `Assignment` | `Confirmed` |
 | `NOTI-05` | Thông báo / kêu gọi thành viên tham gia phòng thoại nhóm | `Could` | M3 | `Product` | `Proposed` |
-| `NOTI-06` | Tùy chỉnh bật/tắt thông báo cơ bản *(và Web Push VAPID)* | `Could` | M3 | `Reference` | `Proposed` |
+| `NOTI-06` | Tùy chỉnh bật/tắt thông báo cơ bản *(và Web Push VAPID)* | `Must` | M3 | `Reference` | `Proposed` |
 | `NOTI-07` | Lịch thông báo và quy tắc nâng cao | `Won't` | M4 | `Product` | `Proposed` |
 
 ### 3.17. INFRA — Hạ tầng, lưu trữ, scaling & vận hành (`Must` — nhóm năng lực mới)
@@ -277,10 +283,10 @@
 | `INFRA-02` | Reverse Proxy & **Load Balancing** với Nginx (hỗ trợ HTTP & WebSocket) | `Must` | M2 | `Assignment` | `Confirmed` |
 | `INFRA-03` | **Redis Caching** (User Profile, danh sách bạn bè) có TTL/invalidation | `Must` | M2 | `Assignment` | `Confirmed` |
 | `INFRA-04` | **Docker & Docker Compose** đầy đủ FE, BE (replicas), MongoDB, Redis, Nginx (1 lệnh) | `Must` | M2 | `Assignment` | `Confirmed` |
-| `INFRA-05` | **Message Queue** bất đồng bộ *(RabbitMQ / Kafka / BullMQ — Optional L4)* | `Could` | M2 | `Assignment` | `Proposed` |
+| `INFRA-05` | **Message Queue** bất đồng bộ *(RabbitMQ / Kafka / BullMQ — Optional L4)* | `Must` | M2 | `Assignment` | `Proposed` |
 | `INFRA-06` | Ghi log có kiểm soát (không log secret/nội dung riêng tư) & **Health Check** | `Must` | M2 | `Rubric` | `Proposed` |
-| `INFRA-07` | CI/CD tự động kiểm tra chất lượng & backup CSDL định kỳ | `Should` | M2 | `Reference` | `Proposed` |
-| `INFRA-08` | Lớp **Local-first DB** (`SQLite WASM/OPFS` / `Tauri SQLite`) + outbox | `Should` | M3 | `Reference` | `Proposed` |
+| `INFRA-07` | CI/CD tự động kiểm tra chất lượng & backup CSDL định kỳ | `Must` | M2 | `Reference` | `Proposed` |
+| `INFRA-08` | Lớp **Local-first DB** (`SQLite WASM/OPFS` / `Tauri SQLite`) + outbox | `Must` | M3 | `Reference` | `Proposed` |
 
 ---
 
@@ -332,6 +338,7 @@
 
 | Phiên bản | Ngày | Tác giả | Tóm tắt thay đổi |
 | :--- | :--- | :--- | :--- |
-| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — cần họp chốt)* | Khôi phục đầy đủ 111 ID từ `1.0.0`, bổ sung 14 ID mới (tổng 125 ID), thêm phân loại 3 chiều (`MoSCoW · Mốc · Nguồn gốc · Trạng thái`), ma trận phụ thuộc và bảng ánh xạ ID đầy đủ. |
+| `1.2.1` | `2026-12-29` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — đã review & chốt)* | Chốt nâng các chức năng mục tiêu sang `Must`/`Could`; đồng bộ bảng tổng hợp mục 2, mục 2.1 (`107 Must / 0 Should / 7 Could / 11 Won't`), tiêu đề mục 3.10 và ghi chú đối chiếu mốc `M3`/`M4`. |
+| `1.2.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài — đã review)* | Khôi phục đầy đủ 111 ID từ `1.0.0`, bổ sung 14 ID mới (tổng 125 ID), thêm phân loại 3 chiều (`MoSCoW · Mốc · Nguồn gốc · Trạng thái`), ma trận phụ thuộc và bảng ánh xạ ID đầy đủ. |
 | `1.1.0` | `2026-12-28` | Trần Ngọc Tấn *(sửa từ bản gốc của Nguyễn Văn Tài)* | Bản rút gọn 42 ID theo tầng `Core/Extended/Advanced/Experimental`. |
 | `1.0.0` | `2026-12-27` | Nguyễn Văn Tài | Danh mục 111 chức năng ban đầu (commit `aec8f36`). |
