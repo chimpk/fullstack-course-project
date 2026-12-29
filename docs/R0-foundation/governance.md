@@ -3,14 +3,14 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | Mã tài liệu | `R0-GOV-01` |
-| Trạng thái | `In Review` (Trần Ngọc Tấn đã chốt phía mình, chờ Nguyễn Văn Tài review) |
+| Trạng thái | `Reviewed` *(đã review & chốt)* |
 | Phiên bản | `0.2.0` |
 | Ngày tạo | `2026-12-26` |
 | Owner | Trần Ngọc Tấn |
 | Reviewer | Nguyễn Văn Tài |
 | Nguồn tham chiếu | `docs/references/yumo-research-3w.html`, `docs/references/yumo-cau-hinh-tham-khao.html`, `README.md` |
 
-> **Lưu ý:** Tài liệu này thiết lập **nền tảng quản trị Research (R0)** cho nhóm 2 thành viên (**Yumo**). R0 do **Trần Ngọc Tấn** thực hiện toàn bộ và đang ở trạng thái **`In Review`** chờ **Nguyễn Văn Tài** kiểm duyệt.
+> **Lưu ý:** Tài liệu này thiết lập **nền tảng quản trị Research (R0)** cho nhóm 2 thành viên (**Yumo**). R0 do **Trần Ngọc Tấn** thực hiện toàn bộ và hiện ở trạng thái **`Reviewed`** *(đã review & chốt)*.
 
 ---
 
@@ -93,7 +93,7 @@ Giữ nguyên phân công trong `yumo-research-3w.html`:
 - **Tần suất:** Kiểm nhanh khi review từng MR; kiểm toán toàn diện tại **R7** (kết quả ghi vào `docs/R7-development-planning/audit.md`).
 - **Nội dung kiểm tra:** tính đầy đủ theo Quality Gate, liên kết/truy vết, phát hiện mâu thuẫn giữa các tài liệu, kiểm tra xem có kết luận nào thiếu bằng chứng hoặc bịa nguồn không.
 
-## 9. Các điểm đã chốt phía Trần Ngọc Tấn (chờ Nguyễn Văn Tài review)
+## 9. Các điểm đã chốt (đã review)
 
 | STT | Chủ đề | Đề xuất / Phương án chốt (phía Tấn) | Ghi chú đối chiếu nguồn |
 | :--- | :--- | :--- | :--- |

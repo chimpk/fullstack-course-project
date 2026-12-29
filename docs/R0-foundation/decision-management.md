@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | Mã tài liệu | `R0-ADR-01` |
-| Trạng thái | `In Review` (chờ Nguyễn Văn Tài review) |
+| Trạng thái | `Reviewed` *(đã review & chốt)* |
 | Phiên bản | `0.2.0` |
 | Ngày tạo | `2026-12-26` |
 | Owner | Trần Ngọc Tấn |
